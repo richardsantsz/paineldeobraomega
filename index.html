@@ -1488,7 +1488,15 @@ async function handleImportFile(ev){
   alert(`${notasIn.length} nota(s) e ${ordensIn.length} ordem(ns) importadas/atualizadas (ordens ENCERRADO/REALIZADO não entram).`);
 }
 
-function render(){
+function isAdmin(){ return !!currentUser && currentUser.role==='admin'; }
+function applyRoleLock(){
+  if(isAdmin()) return;
+  document.querySelectorAll('.table-scroll input, .table-scroll select, .table-scroll textarea').forEach(el=>{ el.disabled = true; });
+  document.querySelectorAll('.foto-cell label, .foto-cell .danger-ghost, .row-actions .danger-ghost, .panel-head-actions').forEach(el=>{ el.style.display='none'; });
+}
+function render(){ renderInner(); applyRoleLock(); }
+
+function renderInner(){
   const titles = {dashboard:'Dashboard', ordens:'Ordens', visitas:'Visitas', notas:'Notas', semana:'Resumo da Semana'};
   const tables = {ordens:renderOrdensTable, visitas:renderVisitasTable, notas:renderNotasTable};
   const isDashboard = activeTab==='dashboard';
@@ -1596,6 +1604,7 @@ function handleFotoInputChange(ev){
 
 async function handleAdd(ev, tab){
   ev.preventDefault();
+  if(!isAdmin()) return false;
   const fd = new FormData(ev.target);
   const item = { id: uid(), criadoEm: Date.now() };
   FIELDS[tab].forEach(f=>{ item[f.key] = (fd.get(f.key)||'').toString().trim(); });
@@ -1612,6 +1621,7 @@ async function handleAdd(ev, tab){
 }
 
 async function updateNotaField(id, field, value){
+  if(!isAdmin()) return;
   const item = state.notas.find(n=>n.id===id);
   if(!item) return;
   item[field] = value;
@@ -1625,6 +1635,7 @@ async function updateNotaField(id, field, value){
 }
 
 async function setNotaFoto(id, file, tab){
+  if(!isAdmin()) return;
   tab = tab || 'notas';
   const item = state[tab].find(n=>n.id===id);
   if(!item || !file) return;
@@ -1640,6 +1651,7 @@ function dropNotaFoto(ev, id, tab){
   setNotaFoto(id, ev.dataTransfer.files && ev.dataTransfer.files[0], tab);
 }
 async function removeNotaFoto(id, tab){
+  if(!isAdmin()) return;
   tab = tab || 'notas';
   const item = state[tab].find(n=>n.id===id);
   if(!item || !window.confirm('Remover esta foto?')) return;
@@ -1649,6 +1661,7 @@ async function removeNotaFoto(id, tab){
 }
 const ORDEM_STATUS_OPTIONS = ['VISITA','ELABORAÇÃO DE ORÇAMENTO','AGUAR. APROVAÇÃO','SOLICITAR INF.','REALIZADO','ENCERRADO'];
 async function updateOrdemField(id, field, value){
+  if(!isAdmin()) return;
   const item = state.ordens.find(o=>o.id===id);
   if(!item) return;
   item[field] = value;
@@ -1662,6 +1675,7 @@ function editOrdem(o, field, opts){
 }
 
 async function removeItem(tab, id){
+  if(!isAdmin()) return;
   state[tab] = state[tab].filter(i=>i.id!==id);
   render();
   await saveTab(tab);
