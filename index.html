@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Painel de Obra</title>
+<title>Painel Omega</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
@@ -11,14 +11,14 @@
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <style>
   :root{
-    --bg:#EDF1F8;
+    --bg:#F7F1F2;
     --panel:#FFFFFF;
-    --ink:#132A52;
-    --ink-soft:#5B6E8C;
-    --line:#D3DCEC;
-    --accent:#1F3D80;
+    --ink:#2B1A1E;
+    --ink-soft:#7A6468;
+    --line:#E6D6D9;
+    --accent:#A0102C;
     --accent-ink:#FFFFFF;
-    --teal:#2A5CAE;
+    --teal:#D2556A;
     --ok:#2F7A45;
     --ok-bg:#E4F3E7;
     --warn:#B9860F;
@@ -44,7 +44,7 @@
     padding-bottom:14px;margin-bottom:6px;
   }
   .brand{display:flex;align-items:center;gap:16px;}
-  .brand .logo{height:38px;width:auto;display:block;}
+  .brand .logo{height:64px;width:auto;display:block;}
   .user-info{display:flex;flex-direction:column;align-items:flex-end;gap:4px;}
   .user-info .who{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--ink-soft);}
   .user-actions{display:flex;gap:6px;}
@@ -54,9 +54,9 @@
   .login-card{
     background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
     padding:36px 32px;width:100%;max-width:340px;text-align:center;
-    box-shadow:0 6px 24px rgba(19,42,82,0.08);
+    box-shadow:0 6px 24px rgba(43,26,30,0.08);
   }
-  .login-card .logo{height:34px;width:auto;margin-bottom:18px;}
+  .login-card .logo{height:96px;width:auto;margin-bottom:14px;}
   .login-card h1{font-family:'Barlow Condensed',sans-serif;font-size:26px;text-transform:uppercase;margin:0 0 2px;}
   .login-card form{display:flex;flex-direction:column;gap:12px;text-align:left;}
   .login-card label{display:flex;flex-direction:column;font-size:11px;color:var(--ink-soft);font-weight:600;text-transform:uppercase;letter-spacing:0.3px;gap:5px;}
@@ -68,7 +68,7 @@
     padding:20px;margin:16px 0;
   }
   .photo-modal-backdrop{
-    position:fixed;inset:0;background:rgba(19,42,82,0.72);
+    position:fixed;inset:0;background:rgba(43,26,30,0.72);
     display:flex;align-items:center;justify-content:center;
     z-index:1000;padding:24px;
   }
@@ -94,7 +94,7 @@
   .search-input:focus{outline:none;border-color:var(--accent);}
   .filter-bar{
     display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;
-    background:#F5F6F7;border:1px solid var(--line);border-radius:var(--radius);
+    background:#F7F3F4;border:1px solid var(--line);border-radius:var(--radius);
     padding:12px 14px;margin-bottom:14px;
   }
   .filter-field{display:flex;flex-direction:column;font-size:11px;color:var(--ink-soft);font-weight:600;text-transform:uppercase;letter-spacing:0.3px;gap:4px;position:relative;}
@@ -112,7 +112,7 @@
   .filter-dropdown-panel{
     position:absolute;top:100%;left:0;margin-top:4px;z-index:50;
     background:#fff;border:1px solid var(--line);border-radius:var(--radius);
-    box-shadow:0 8px 24px rgba(19,42,82,0.14);padding:8px;min-width:210px;max-height:240px;overflow-y:auto;
+    box-shadow:0 8px 24px rgba(43,26,30,0.14);padding:8px;min-width:210px;max-height:240px;overflow-y:auto;
   }
   .filter-checkbox{
     display:flex;align-items:center;gap:8px;padding:5px 4px;font-size:13px;font-weight:400;
@@ -122,7 +122,7 @@
 
   .dash-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin-bottom:24px;}
   .dash-card{
-    background:#F5F7FB;border:1px solid var(--line);border-radius:var(--radius);
+    background:#FAF4F5;border:1px solid var(--line);border-radius:var(--radius);
     padding:18px;text-align:center;
   }
   .dash-card.bad{background:var(--bad-bg);border-color:var(--bad);}
@@ -147,7 +147,7 @@
   .dash-two-col{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-bottom:8px;}
   @media(max-width:760px){ .dash-two-col{grid-template-columns:1fr;} }
 
-  .pie-block{background:#FAFBFD;border:1px solid var(--line);border-radius:var(--radius);padding:18px;margin-bottom:18px;}
+  .pie-block{background:#FDF9FA;border:1px solid var(--line);border-radius:var(--radius);padding:18px;margin-bottom:18px;}
   .pie-block h4{
     font-family:'Barlow Condensed',sans-serif;font-size:16px;text-transform:uppercase;
     letter-spacing:0.3px;margin:0 0 14px;color:var(--ink);
@@ -160,16 +160,16 @@
   .pie-legend-label{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
   .pie-legend-count{font-family:'JetBrains Mono',monospace;font-size:11.5px;color:var(--ink-soft);white-space:nowrap;}
   .pie-legend-clickable{cursor:pointer;border-radius:4px;padding:3px 4px;margin:0 -4px;transition:background .12s;}
-  .pie-legend-clickable:hover{background:#EDF1F8;}
+  .pie-legend-clickable:hover{background:#F7F1F2;}
   .pie-slice-clickable{cursor:pointer;transition:opacity .12s;}
   .pie-slice-clickable:hover{opacity:0.8;}
   .pie-hint{font-family:'Inter',sans-serif;font-size:10.5px;font-weight:400;text-transform:none;letter-spacing:0;color:var(--ink-soft);margin-left:8px;}
   .bar-row-clickable{cursor:pointer;border-radius:4px;padding:3px 4px;margin:0 -4px 5px;transition:background .12s;}
-  .bar-row-clickable:hover{background:#EDF1F8;}
+  .bar-row-clickable:hover{background:#F7F1F2;}
 
   .bar-row{display:grid;grid-template-columns:130px 1fr 34px;align-items:center;gap:10px;margin-bottom:8px;}
   .bar-label{font-size:12.5px;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
-  .bar-track{background:#EDF1F8;border-radius:20px;height:12px;overflow:hidden;}
+  .bar-track{background:#F7F1F2;border-radius:20px;height:12px;overflow:hidden;}
   .bar-fill{height:100%;border-radius:20px;transition:width .3s;}
   .bar-count{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--ink-soft);text-align:right;}
   header.top h1{
@@ -191,7 +191,7 @@
   nav.tabs button{
     font-family:'Barlow Condensed',sans-serif;
     font-weight:600;font-size:16px;letter-spacing:0.4px;text-transform:uppercase;
-    background:#DADFE2;color:var(--ink-soft);
+    background:#EBDDE0;color:var(--ink-soft);
     border:none;border-radius:var(--radius) var(--radius) 0 0;
     padding:10px 22px 9px;cursor:pointer;
     position:relative;top:1px;
@@ -201,7 +201,7 @@
     background:var(--panel);color:var(--ink);
     box-shadow:0 -2px 0 var(--accent) inset;
   }
-  nav.tabs button:hover:not(.active){background:#CFD5D8;}
+  nav.tabs button:hover:not(.active){background:#E0CED2;}
 
   section.panel{
     background:var(--panel);
@@ -228,14 +228,14 @@
   }
   .btn:hover{background:#0f171c;}
   .btn.accent{background:var(--accent);}
-  .btn.accent:hover{background:#16305F;}
+  .btn.accent:hover{background:#7C0C22;}
   .btn.ghost{background:transparent;color:var(--ink-soft);border:1px solid var(--line);}
   .btn.small{padding:5px 10px;font-size:12px;}
   .btn.danger-ghost{background:transparent;color:var(--bad);border:1px solid var(--bad);}
 
   form.entry{
     display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
-    gap:10px;background:#F5F6F7;border:1px solid var(--line);border-radius:var(--radius);
+    gap:10px;background:#F7F3F4;border:1px solid var(--line);border-radius:var(--radius);
     padding:14px;margin-bottom:18px;
   }
   form.entry label{display:flex;flex-direction:column;font-size:11px;color:var(--ink-soft);font-weight:600;text-transform:uppercase;letter-spacing:0.3px;gap:4px;}
@@ -289,7 +289,7 @@
     min-height:70px;transition:border-color .15s,background .15s;
   }
   .dropzone:hover{border-color:var(--teal);}
-  .dropzone.over{border-color:var(--accent);background:#EAF1FF;}
+  .dropzone.over{border-color:var(--accent);background:#FBEAED;}
   .dropzone #fotoDropzoneText{font-size:12.5px;color:var(--ink-soft);}
   .dropzone.has-image{padding:8px;}
   .dropzone img{max-width:100%;max-height:140px;border-radius:var(--radius);}
@@ -310,14 +310,14 @@
 
 <script>
 const DAY = 24*60*60*1000;
-const LOGO_SRC = 'data:image/png;base64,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';
-const INITIAL_NOTAS = [{"numero": "26310446", "area": "P-09D-03B", "texto": "Pintura da estrutura e corremão da plata", "dataSolicitacao": "2026-06-02", "solicitante": "ANTONIO COSTA", "telefone": "", "centroCusto": "não identificado", "responsavel": "RICHARD", "dataVisita": "", "status": "Aberta"}, {"numero": "26310466", "area": "P-09D-03C", "texto": "Pintura da estrutura e corremão da plata", "dataSolicitacao": "2026-06-02", "solicitante": "ANTONIO COSTA", "telefone": "", "centroCusto": "não identificado", "responsavel": "RICHARD", "dataVisita": "", "status": "Aberta"}, {"numero": "26301942", "area": "C-020-08B", "texto": "REVITALIZA PINTURA CONTRA-PESO C-020-08B", "dataSolicitacao": "2026-05-27", "solicitante": "WELLITON FERREIRA", "telefone": "", "centroCusto": "não identificado", "responsavel": "RICHARD", "dataVisita": "", "status": "Concluída"}, {"numero": "26311256", "area": "Rua E-19", "texto": "#I.E.- TRAT. PINTUR PIPE RACK E-19", "dataSolicitacao": "2026-03-05", "solicitante": "ADEMIR / ERACLIENE", "telefone": "", "centroCusto": "A3311059", "responsavel": "JOÃO", "dataVisita": "", "status": "Concluída"}, {"numero": "26306071", "area": "PR-14A-02X", "texto": "Reparo e Pintura", "dataSolicitacao": "2026-05-29", "solicitante": "DEIZIANE SILVA", "telefone": "", "centroCusto": "A3301014", "responsavel": "RÔMULO", "dataVisita": "", "status": "Concluída"}, {"numero": "26317770", "area": "SE-10C-1", "texto": "Pintura nos transformadores da SE-10C01", "dataSolicitacao": "2026-06-08", "solicitante": "MACHADO", "telefone": "", "centroCusto": "A3309005", "responsavel": "JOÃO", "dataVisita": "", "status": "Aberta"}, {"numero": "26274100", "area": "T-07A-02B", "texto": "T-07A-02B serviço de pintura", "dataSolicitacao": "2026-05-05", "solicitante": "MARCOS VINICIUS NEVES OLIVEIRA", "telefone": "", "centroCusto": "A3312002", "responsavel": "JOÃO", "dataVisita": "", "status": "Aberta"}, {"numero": "26315054", "area": "PR-09B-01X", "texto": "pintura de vigas sala de sódio 09B", "dataSolicitacao": "2026-06-05", "solicitante": "VALERIA/EVERTON", "telefone": "", "centroCusto": "A3313002", "responsavel": "RÔMULO", "dataVisita": "2026-06-24", "status": "Concluída"}, {"numero": "26324105", "area": "PR-97A-04X", "texto": "PINTURA | CALDERARIA", "dataSolicitacao": "2026-06-12", "solicitante": "ADINAILDO PAES", "telefone": "", "centroCusto": "A3310018", "responsavel": "RÔMULO", "dataVisita": "", "status": "Concluída"}, {"numero": "26331792", "area": "AC-57D-09X", "texto": "Pintura da caldeiraria 57D", "dataSolicitacao": "2026-06-18", "solicitante": "Teodorico", "telefone": "", "centroCusto": "A3301012", "responsavel": "RÔMULO", "dataVisita": "", "status": "Concluída"}, {"numero": "26329600", "area": "PR-71A-01X", "texto": "Pintura da parede do box de solda", "dataSolicitacao": "2026-06-17", "solicitante": "Adriane Figueiredo.", "telefone": "", "centroCusto": "A3310012", "responsavel": "RÔMULO", "dataVisita": "", "status": "Concluída"}, {"numero": "26328798", "area": "E-10B-04C", "texto": "PINTURA DA ESCADA MIRANTE", "dataSolicitacao": "2026-06-16", "solicitante": "Mariléa Rosário", "telefone": "", "centroCusto": "A3313008", "responsavel": "RÔMULO", "dataVisita": "", "status": "Concluída"}, {"numero": "26345194", "area": "PR-73A-01X", "texto": "PINTURA SALAS SUPORTE DIRETORIA", "dataSolicitacao": "2026-06-30", "solicitante": "FRANCISCO NETO", "telefone": "", "centroCusto": "A1110001", "responsavel": "JOÃO", "dataVisita": "", "status": "Concluída"}, {"numero": "26346735", "area": "PR-34E-003", "texto": "PINTURA EM PISO NA SALA DE TREINAMENTO", "dataSolicitacao": "2026-07-01", "solicitante": "JORDANA", "telefone": "", "centroCusto": "A3311048", "responsavel": "JOÃO", "dataVisita": "", "status": "Concluída"}, {"numero": "26348401", "area": "PR-34E-003", "texto": "Pintura de piso do predio da Manutenção", "dataSolicitacao": "2026-07-02", "solicitante": "HELAINE SILVA", "telefone": "", "centroCusto": "A3313020", "responsavel": "JOÃO", "dataVisita": "", "status": "Concluída"}, {"numero": "26349080", "area": "PR-71A-01X", "texto": "Pintura da sala da Eracliene", "dataSolicitacao": "2026-07-02", "solicitante": "ADEMIR / ERACLIENE", "telefone": "", "centroCusto": "A3311059", "responsavel": "JOÃO", "dataVisita": "", "status": "Concluída"}, {"numero": "26367100", "area": "PR-34E-01", "texto": "solicito pintura da praça de residuo", "dataSolicitacao": "2026-07-16", "solicitante": "helaine silva", "telefone": "", "centroCusto": "A3311048", "responsavel": "JOÃO", "dataVisita": "", "status": "Concluída"}, {"numero": "26341565", "area": "PR-28A-01X", "texto": "SOLIC.PINTURA.ZEBRAR.ESTRUTURA. 28A.", "dataSolicitacao": "2026-06-26", "solicitante": "ELIAS REZENDE", "telefone": "", "centroCusto": "A3311031", "responsavel": "JOÃO", "dataVisita": "2026-07-14", "status": "Aberta"}, {"numero": "26348525", "area": "PR-07B-01X", "texto": "RLZ. PINT. DE SINALIZAÇÃO SEG. SALA MAT.", "dataSolicitacao": "2026-07-02", "solicitante": "ALEX LIMA", "telefone": "", "centroCusto": "A33010005", "responsavel": "RÔMULO", "dataVisita": "", "status": "Aberta"}, {"numero": "26288623", "area": "Rua N-33", "texto": "Pintura Pipe Reck", "dataSolicitacao": "2026-05-16", "solicitante": "Eracliene / Ademir", "telefone": "", "centroCusto": "não identificado", "responsavel": "RÔMULO", "dataVisita": "", "status": "Aberta"}, {"numero": "26311250", "area": "T-48D-07C", "texto": "REALIZAR PINTURA ANTICORROSIVA NR13", "dataSolicitacao": "2026-06-02", "solicitante": "ARGEL COSTA", "telefone": "", "centroCusto": "A3310020", "responsavel": "RÔMULO", "dataVisita": "", "status": "Aberta"}, {"numero": "26364977", "area": "PR-03C-001", "texto": "pintura do predio da EDB e estacionamen", "dataSolicitacao": "2026-07-15", "solicitante": "Deusimar Santos", "telefone": "", "centroCusto": "A1420004", "responsavel": "JOÃO", "dataVisita": "", "status": "Concluída"}, {"numero": "26310285", "area": "F-14C-51A", "texto": "REALIZAR PINTURA DA ESTRUTURA METÁLICA", "dataSolicitacao": "2026-06-02", "solicitante": "GEAN JACOB", "telefone": "", "centroCusto": "A3302030", "responsavel": "RÔMULO", "dataVisita": "", "status": "Aberta"}, {"numero": "26327906", "area": "ER-02B-06", "texto": "Pintura para proteção da ER-02B-06", "dataSolicitacao": "2026-06-16", "solicitante": "Elionice", "telefone": "", "centroCusto": "Não identificado", "responsavel": "RÔMULO", "dataVisita": "", "status": "Aberta"}, {"numero": "26328353", "area": "E-14A-17X", "texto": "#PDE CALDEIRA DZ", "dataSolicitacao": "2026-06-16", "solicitante": "THACYLA SOUZA", "telefone": "", "centroCusto": "Não identificado", "responsavel": "RÔMULO", "dataVisita": "", "status": "Aberta"}, {"numero": "26336961", "area": "ER-04B-01", "texto": "Pintura pra ER-04B-01", "dataSolicitacao": "2026-06-23", "solicitante": "Charlle Silva", "telefone": "", "centroCusto": "A3310008", "responsavel": "RÔMULO", "dataVisita": "", "status": "Aberta"}, {"numero": "26337221", "area": "ER-57A-16", "texto": "PINTURA PARA O ABRIGO DAS ER-57A-15/16", "dataSolicitacao": "2026-06-23", "solicitante": "Charlle Silva", "telefone": "", "centroCusto": "A3310008", "responsavel": "RÔMULO", "dataVisita": "", "status": "Aberta"}, {"numero": "26345301", "area": "E-14C-03B", "texto": "PINTURA TAMPAS PROTEÇÃO TG 02", "dataSolicitacao": "2026-06-30", "solicitante": "TEODORICO", "telefone": "", "centroCusto": "HA-I246505-20-01", "responsavel": "RICHARD", "dataVisita": "", "status": "Concluída"}, {"numero": "26346495", "area": "E-57A-02X", "texto": "Pintura da sala elétrica precipitador", "dataSolicitacao": "2026-07-01", "solicitante": "SERGIO FEIO", "telefone": "", "centroCusto": "A33101013", "responsavel": "RÔMULO", "dataVisita": "", "status": "Aberta"}, {"numero": "26348909", "area": "HYAL-OFCE-71A", "texto": "REVITALIZAÇÃO DA CENTRAL DE RESÍDUOS", "dataSolicitacao": "2026-07-02", "solicitante": "ANDERSON SIDRIN", "telefone": "", "centroCusto": "A3304002", "responsavel": "RÔMULO", "dataVisita": "", "status": "Aberta"}, {"numero": "26350256", "area": "PR-73A-01X", "texto": "PINTURA ESCRITÓRIO AUTOMAÇÃO", "dataSolicitacao": "2026-07-03", "solicitante": "SHEILA GONÇALVES", "telefone": "", "centroCusto": "SEM INFORMAÇÃO", "responsavel": "RÔMULO", "dataVisita": "", "status": "Aberta"}, {"numero": "26368211", "area": "PR-71A-01X", "texto": "Pintura do Prédio da Oficna Eletrica", "dataSolicitacao": "2026-07-17", "solicitante": "Ingrid Dias Seabra", "telefone": "", "centroCusto": "A3310012", "responsavel": "RÔMULO", "dataVisita": "", "status": "Aberta"}, {"numero": "26370440", "area": "PR-57D-01X", "texto": "RLZ. PINT.NO VÃO SUPERIOR  SALA EXT.", "dataSolicitacao": "2026-07-20", "solicitante": "ALEX LIMA", "telefone": "", "centroCusto": "A3310005", "responsavel": "RÔMULO", "dataVisita": "", "status": "Aberta"}, {"numero": "26321277", "area": "PR-28A-01X", "texto": "PINTURA EM SALA PREDIO OF. ELÉTRICA 28A", "dataSolicitacao": "2026-06-10", "solicitante": "JACQUELINE CRUZ", "telefone": "", "centroCusto": "A3310009", "responsavel": "JOÃO", "dataVisita": "", "status": "Concluída"}, {"numero": "26298974", "area": "T-58A-01A", "texto": "Escadas e plataformas sem condições de a", "dataSolicitacao": "2026-05-24", "solicitante": "GIZELE DE AZEVEDO ALMDEIDA", "telefone": "", "centroCusto": "A3302029", "responsavel": "RÔMULO", "dataVisita": "", "status": "Concluída"}, {"numero": "26250613", "area": "PR-14A-02X", "texto": "REVITALIZAÇÃO PINTURA PRÉDIO ADM ENG 14", "dataSolicitacao": "2026-04-17", "solicitante": "JOSÉ CARLOS", "telefone": "", "centroCusto": "A3301009", "responsavel": "RÔMULO", "dataVisita": "", "status": "Concluída"}, {"numero": "26283238", "area": "PR-73A-01X", "texto": "REMOÇÃO E PINTURA DE PISO LABORATÓRIO", "dataSolicitacao": "2026-05-12", "solicitante": "LUZINETE ANTUNES", "telefone": "", "centroCusto": "A3312010", "responsavel": "RÔMULO", "dataVisita": "", "status": "Concluída"}, {"numero": "26295582", "area": "T-82C-05X", "texto": "PV-PINTURA DA FAIXA DE SEGURANÇA", "dataSolicitacao": "2026-05-21", "solicitante": "VICTOR MACIEL", "telefone": "", "centroCusto": "A3302023", "responsavel": "RICHARD", "dataVisita": "", "status": "Aberta"}, {"numero": "26288624", "area": "CLP-83C-01", "texto": "Pintura da casa de Bomba 83C", "dataSolicitacao": "2026-05-16", "solicitante": "ADEMIR DE SANTANA RIBEIRO", "telefone": "", "centroCusto": "A3311059", "responsavel": "RICHARD", "dataVisita": "", "status": "Aberta"}, {"numero": "26287609", "area": "PR-87A-02X", "texto": "REALIZAR PINTURA RESTAURANTE PORTO", "dataSolicitacao": "2026-05-15", "solicitante": "ERASMO PINTO", "telefone": "", "centroCusto": "A3314028", "responsavel": "LUCAS", "dataVisita": "", "status": "Aberta"}, {"numero": "26290700", "area": "P-09D-03B", "texto": "PINTURA DA PLATAFORMA P-09D-03B", "dataSolicitacao": "2026-05-18", "solicitante": "LEANDRO MENDES", "telefone": "", "centroCusto": "A3310023", "responsavel": "RÔMULO", "dataVisita": "", "status": "Concluída"}, {"numero": "26290702", "area": "P-09D-03C", "texto": "PINTURA DA PLATAFORMA P-09D-03C", "dataSolicitacao": "2026-05-18", "solicitante": "LEANDRO MENDES", "telefone": "", "centroCusto": "A3310023", "responsavel": "RÔMULO", "dataVisita": "", "status": "Concluída"}, {"numero": "26290723", "area": "P-09C-03A", "texto": "PINTURA DA PLATAFORMA P-09C-03A", "dataSolicitacao": "2026-05-18", "solicitante": "LEANDRO MENDES", "telefone": "", "centroCusto": "A3310023", "responsavel": "RÔMULO", "dataVisita": "", "status": "Concluída"}, {"numero": "26295290", "area": "PR-71A-01X", "texto": "REALIZAR PINTURA", "dataSolicitacao": "2026-05-21", "solicitante": "LARISSA FERNANDA MELO DE SOUSA", "telefone": "", "centroCusto": "A1410001", "responsavel": "RÔMULO", "dataVisita": "", "status": "Concluída"}, {"numero": "26295511", "area": "PR-73A-01X", "texto": "PINTURA DA SALA DE CONTROLE 73", "dataSolicitacao": "2026-05-21", "solicitante": "DANIELLA COSTA", "telefone": "", "centroCusto": "A3310008", "responsavel": "RÔMULO", "dataVisita": "", "status": "Concluída"}, {"numero": "26287866", "area": "T-07B-18B", "texto": "T-07B-18B serviço de pintura", "dataSolicitacao": "2026-05-15", "solicitante": "MARCOS VINICIUS NEVES OLIVEIRA", "telefone": "", "centroCusto": "A3312002", "responsavel": "RÔMULO", "dataVisita": "", "status": "Aberta"}, {"numero": "26274112", "area": "T-06A-06X", "texto": "T-06A-06X serviço de pintura", "dataSolicitacao": "2026-05-05", "solicitante": "MARCOS VINICIUS NEVES OLIVEIRA", "telefone": "", "centroCusto": "A3312002", "responsavel": "RÔMULO", "dataVisita": "", "status": "Concluída"}, {"numero": "26260099", "area": "C-09C-24X", "texto": "númerar cavalete triplo", "dataSolicitacao": "2026-04-24", "solicitante": "Elde Paiva Do Nascimento", "telefone": "", "centroCusto": "não identificado", "responsavel": "RICHARD", "dataVisita": "", "status": "Aberta"}, {"numero": "26275670", "area": "T-07B-22A", "texto": "PINTURA DE TAG NO COSTADO", "dataSolicitacao": "2026-05-06", "solicitante": "ARGEL COSTA", "telefone": "", "centroCusto": "A3310020", "responsavel": "RÔMULO", "dataVisita": "", "status": "Concluída"}, {"numero": "26277122", "area": "T-06B-06X", "texto": "pintar plataforma para acesso ao piso", "dataSolicitacao": "2026-05-07", "solicitante": "DENNY SANTOS", "telefone": "", "centroCusto": "A3312002", "responsavel": "RÔMULO", "dataVisita": "", "status": "Concluída"}, {"numero": "26275622", "area": "T-07C-01E", "texto": "PINTURA DE TAG NA BV DO TANQUE", "dataSolicitacao": "2026-05-06", "solicitante": "ARGEL COSTA", "telefone": "", "centroCusto": "A3310020", "responsavel": "RÔMULO", "dataVisita": "", "status": "Concluída"}, {"numero": "26275666", "area": "T-07C-13D", "texto": "PINTURA DE TAG NA BV DO TANQUE", "dataSolicitacao": "2026-05-06", "solicitante": "ARGEL COSTA", "telefone": "", "centroCusto": "A3310020", "responsavel": "RÔMULO", "dataVisita": "", "status": "Concluída"}, {"numero": "26178055", "area": "E-01A-01X", "texto": "PINTURA PAINEL DE CAIXAS EBTV", "dataSolicitacao": "2026-02-23", "solicitante": "LEONARDO FERREIRA", "telefone": "", "centroCusto": "A3303016", "responsavel": "LUCAS", "dataVisita": "", "status": "Aberta"}, {"numero": "26273135", "area": "SE-34E-1", "texto": "SE-34E-1 - PINTAR PIPE RACK DE CABOS", "dataSolicitacao": "2026-05-05", "solicitante": "LUCIANO MONTEIRO FERREIRA", "telefone": "", "centroCusto": "A3309008", "responsavel": "RÔMULO", "dataVisita": "", "status": "Aberta"}, {"numero": "26191292", "area": "C-49D-03X", "texto": "RECUPERAR PINTURA PROTEÇÕES CARRO TENSOR", "dataSolicitacao": "2026-03-04", "solicitante": "RENAN MENEZES", "telefone": "", "centroCusto": "não identificado", "responsavel": "LUCAS", "dataVisita": "", "status": "Aberta"}, {"numero": "26134540", "area": "F-49B-06A", "texto": "PINTURA DAS PROTEÇÕES DA BOMBA", "dataSolicitacao": "2026-01-21", "solicitante": "JHONATAN GUEDELHA", "telefone": "", "centroCusto": "A3303015", "responsavel": "LUCAS", "dataVisita": "", "status": "Aberta"}, {"numero": "26210881", "area": "F-49A-01A", "texto": "RECUPERAR PINTURA DA PROTEÇÃO DAS POLIAS", "dataSolicitacao": "2026-03-18", "solicitante": "MARCIO JOSE", "telefone": "", "centroCusto": "não identificado", "responsavel": "LUCAS", "dataVisita": "", "status": "Aberta"}, {"numero": "26264486", "area": "PR-13C-01X", "texto": "PINTURA DE CAÇAMBA DE RESÍDUO", "dataSolicitacao": "2026-04-28", "solicitante": "NAYARA ABREU", "telefone": "", "centroCusto": "A3311008", "responsavel": "RÔMULO", "dataVisita": "", "status": "Aberta"}, {"numero": "26251103", "area": "TR-49C-07", "texto": "RECUP PINTURA PROTEÇÃO ESCADAS ACESSO", "dataSolicitacao": "2026-04-17", "solicitante": "RENAN MENEZES", "telefone": "", "centroCusto": "não identificado", "responsavel": "LUCAS", "dataVisita": "", "status": "Aberta"}, {"numero": "26191258", "area": "T-49A-07A", "texto": "RECUPERAR PINTURA DO VASO T-49A-07A", "dataSolicitacao": "2026-03-04", "solicitante": "RENAN MENEZES", "telefone": "", "centroCusto": "não identificado", "responsavel": "LUCAS", "dataVisita": "", "status": "Aberta"}, {"numero": "26320551", "area": "PR-28A-01X", "texto": "REALIZAR PINTURA DE DISPOSITIVO", "dataSolicitacao": "2026-06-10", "solicitante": "JOSÉ LUCAS MARQUES", "telefone": "", "centroCusto": "A3310018", "responsavel": "JOÃO", "dataVisita": "", "status": "Concluída"}, {"numero": "26322739", "area": "C-34E-04", "texto": "PINTAR O KAMBAM DA C-34E-04", "dataSolicitacao": "2026-06-11", "solicitante": "LARISSA SANTOS", "telefone": "", "centroCusto": "Não identificado", "responsavel": "RICHARD", "dataVisita": "", "status": "Aberta"}, {"numero": "26320985", "area": "T-34E-08", "texto": "PITURA E REVITALIZAÇÃO DA ESCADA", "dataSolicitacao": "2026-06-10", "solicitante": "FABRICIO", "telefone": "", "centroCusto": "A3311048", "responsavel": "JOÃO", "dataVisita": "", "status": "Concluída"}, {"numero": "26324926", "area": "F-49B-09A", "texto": "RECUPERAR PINTURA PROTEÇÃO POLIAS", "dataSolicitacao": "2026-06-13", "solicitante": "MARCIO JOSE", "telefone": "", "centroCusto": "Não identificado", "responsavel": "RICHARD", "dataVisita": "", "status": "Aberta"}, {"numero": "26324823", "area": "TR-020-03", "texto": "REVITALIZAR PINTURA PORTÕES DA TORRE 03", "dataSolicitacao": "2026-06-13", "solicitante": "MARCIO JOSE", "telefone": "", "centroCusto": "A3303014", "responsavel": "RICHARD", "dataVisita": "", "status": "Aberta"}, {"numero": "26324889", "area": "F-49A-01C", "texto": "RECUPERAR PINTURA PROTEÇÃO POLIAS", "dataSolicitacao": "2026-06-13", "solicitante": "MARCIO JOSE", "telefone": "", "centroCusto": "Não identificado", "responsavel": "RICHARD", "dataVisita": "", "status": "Aberta"}, {"numero": "26312646", "area": "PR-18C-01X", "texto": "pintura sala de DDS", "dataSolicitacao": "2026-06-03", "solicitante": "NAYRA RAFAELA", "telefone": "", "centroCusto": "A3310015", "responsavel": "RÔMULO", "dataVisita": "", "status": "Concluída"}, {"numero": "26329839", "area": "E-14C-01A", "texto": "PINTURA DE PEDESTAIS E-14C-01A", "dataSolicitacao": "2026-06-17", "solicitante": "LUCIMAURO RA", "telefone": "", "centroCusto": "A3301012", "responsavel": "JOÃO", "dataVisita": "", "status": "Concluída"}, {"numero": "26333020", "area": "PR-07B-01X", "texto": "Pintura de coletores", "dataSolicitacao": "2026-06-19", "solicitante": "Ademir  Ribeiro", "telefone": "", "centroCusto": "A3311026", "responsavel": "JOÃO", "dataVisita": "", "status": "Concluída"}, {"numero": "26341397", "area": "P-14A-17A", "texto": "Pintura de guarda-corpo DESMI 14A", "dataSolicitacao": "2026-06-26", "solicitante": "TEODORICO", "telefone": "", "centroCusto": "A3301014", "responsavel": "RÔMULO", "dataVisita": "", "status": "Concluída"}, {"numero": "26303506", "area": "T-06C-03X", "texto": "T-06C-03X fazer pintura de dispositivo", "dataSolicitacao": "2026-05-27", "solicitante": "MARCOS OLIVEIRA", "telefone": "", "centroCusto": "A3312010", "responsavel": "LUCAS", "dataVisita": "", "status": "Concluída"}, {"numero": "26303643", "area": "WC-57A-02", "texto": "Pintura no Banheiro Femenino", "dataSolicitacao": "2026-05-27", "solicitante": "DEIZIANE SILVA", "telefone": "", "centroCusto": "A3301014", "responsavel": "RÔMULO", "dataVisita": "", "status": "Concluída"}, {"numero": "26311261", "area": "ER-03C-25", "texto": "Solicitação pintura paineis área 03C", "dataSolicitacao": "2026-06-02", "solicitante": "ULISSES COURBASSIER", "telefone": "", "centroCusto": "não identificado", "responsavel": "RÔMULO", "dataVisita": "", "status": "Concluída"}, {"numero": "26319749", "area": "PR-73A-01X", "texto": "SOLICITAÇÃO DE PINTURA DE ELETRODUTO", "dataSolicitacao": "2026-06-09", "solicitante": "JAQUELINE PINHO", "telefone": "", "centroCusto": "A4200011", "responsavel": "JOÃO", "dataVisita": "", "status": "Concluída"}, {"numero": "26320771", "area": "HYAL", "texto": "SOLIC. PINTURA CONTAINER AUTOMAÇÃO 28D", "dataSolicitacao": "2026-06-10", "solicitante": "CHARLLE SILVA", "telefone": "", "centroCusto": "A3310008", "responsavel": "RÔMULO", "dataVisita": "", "status": "Concluída"}, {"numero": "26341255", "area": "E-14C-03B", "texto": "Pintura da plataforma ALSTOM B", "dataSolicitacao": "2026-06-26", "solicitante": "TEODORICO", "telefone": "", "centroCusto": "HA-1267002-20", "responsavel": "RÔMULO", "dataVisita": "", "status": "Concluída"}, {"numero": "26291772", "area": "PR-03E-01X", "texto": "PINTURA SC-03E-01", "dataSolicitacao": "2026-05-19", "solicitante": "DANIELLA COSTA", "telefone": "", "centroCusto": "A3310008", "responsavel": "RÔMULO", "dataVisita": "", "status": "Concluída"}, {"numero": "26293457", "area": "WC-72A-08", "texto": "PINTURA DE BANCOS E MESAS VESTIÁRIOS 72A", "dataSolicitacao": "2026-05-20", "solicitante": "RAFAELA", "telefone": "", "centroCusto": "A3314028", "responsavel": "RÔMULO", "dataVisita": "", "status": "Concluída"}, {"numero": "26359013", "area": "ER-03C-25", "texto": "Realizar pintura remotas das torres 03C", "dataSolicitacao": "2026-07-10", "solicitante": "ÉRICO", "telefone": "", "centroCusto": "A3310008", "responsavel": "JOÃO", "dataVisita": "", "status": "Aberta"}, {"numero": "26359026", "area": "ER-03C-26", "texto": "Realizar pintura da remota ER-03C-26", "dataSolicitacao": "2026-07-10", "solicitante": "ÉRICO", "telefone": "", "centroCusto": "A3314008", "responsavel": "JOÃO", "dataVisita": "", "status": "Aberta"}, {"numero": "26359046", "area": "ER-03C-27", "texto": "Realizar pintura da remota ER-03C-27", "dataSolicitacao": "2026-07-10", "solicitante": "ÉRICO", "telefone": "", "centroCusto": "A3314008", "responsavel": "JOÃO", "dataVisita": "", "status": "Aberta"}, {"numero": "26291555", "area": "T-07B-18B", "texto": "PINTURA DA CAÇAMBA DE REJEITO", "dataSolicitacao": "2026-05-19", "solicitante": "FRANCISCO BITENCOURT", "telefone": "", "centroCusto": "A3312008", "responsavel": "RÔMULO", "dataVisita": "", "status": "Concluída"}, {"numero": "26289982", "area": "PR-05A-01X", "texto": "SOLIC.PINT.SUPORT.IÇAMENT.TELAS", "dataSolicitacao": "2026-05-18", "solicitante": "ELIAS REZENDE DA PIEDADE DA PIEDADE", "telefone": "", "centroCusto": "A3311031", "responsavel": "RÔMULO", "dataVisita": "", "status": "Concluída"}, {"numero": "26290062", "area": "PR-28D-01X", "texto": "SOLIC.PINT.INTERN.EXTERN.PR-28D.MONTISOL", "dataSolicitacao": "2026-05-18", "solicitante": "ELIAS REZENDE DA PIEDADE DA PIEDADE", "telefone": "", "centroCusto": "A3311031", "responsavel": "RÔMULO", "dataVisita": "", "status": "Aberta"}, {"numero": "26290593", "area": "PR-34E-003", "texto": "PINTURA DO PISO DE UMA SALA NO FFP", "dataSolicitacao": "2026-05-18", "solicitante": "FABRICIO SILVA", "telefone": "", "centroCusto": "A3311048", "responsavel": "RÔMULO", "dataVisita": "", "status": "Concluída"}, {"numero": "26324242", "area": "P-88D-01A", "texto": "REALIZAR PINTURA PROTEÇÃO P-88A-01A", "dataSolicitacao": "2026-06-13", "solicitante": "DARCIANE TOC", "telefone": "", "centroCusto": "Não identificado", "responsavel": "RICHARD", "dataVisita": "", "status": "Concluída"}, {"numero": "26324248", "area": "P-88D-01B", "texto": "REALIZAR PINTURA PROTEÇÃO P-88A-01B", "dataSolicitacao": "2026-06-13", "solicitante": "DARCIANE TOC", "telefone": "", "centroCusto": "Não identificado", "responsavel": "RICHARD", "dataVisita": "", "status": "Concluída"}, {"numero": "26337170", "area": "C-020-04A", "texto": "REVITALIZA PINTURA CONTRA-PESO C-020-04A", "dataSolicitacao": "2026-06-23", "solicitante": "Welliton Ferreira", "telefone": "", "centroCusto": "Não identificado", "responsavel": "RICHARD", "dataVisita": "", "status": "Concluída"}, {"numero": "26337215", "area": "C-020-04B", "texto": "REVITALIZA PINTURA CONTRA-PESO C-020-04B", "dataSolicitacao": "2026-06-23", "solicitante": "Welliton Ferreira", "telefone": "", "centroCusto": "Não identificado", "responsavel": "RICHARD", "dataVisita": "", "status": "Concluída"}, {"numero": "26337218", "area": "C-020-06A", "texto": "REVITALIZA PINTURA CONTRA-PESO C-020-06A", "dataSolicitacao": "2026-06-23", "solicitante": "Welliton Ferreira", "telefone": "", "centroCusto": "Não identificado", "responsavel": "RICHARD", "dataVisita": "", "status": "Concluída"}, {"numero": "26337172", "area": "C-020-06B", "texto": "REVITALIZA PINTURA CONTRA-PESO C-020-06B", "dataSolicitacao": "2026-06-23", "solicitante": "Welliton Ferreira", "telefone": "", "centroCusto": "Não identificado", "responsavel": "RICHARD", "dataVisita": "", "status": "Concluída"}, {"numero": "26217548", "area": "ER-05A-10", "texto": "SOLICITAÇÃO PINTURA SC-05A01", "dataSolicitacao": "2026-03-23", "solicitante": "LORRANY CARVALHO", "telefone": "", "centroCusto": "A3310008", "responsavel": "RÔMULO", "dataVisita": "", "status": "Concluída"}, {"numero": "26265367", "area": "PR-09D-03X", "texto": "PINTURAS EM CAÇAMBAR DE REFRATARIO", "dataSolicitacao": "2026-04-28", "solicitante": "VEREDIANO MATIAS GOMES", "telefone": "", "centroCusto": "A3310031", "responsavel": "LUCAS", "dataVisita": "", "status": "Concluída"}, {"numero": "26275663", "area": "T-07D-01F", "texto": "PINTURA DE TAG NA BV DO TANQUE", "dataSolicitacao": "2026-05-06", "solicitante": "ARGEL COSTA", "telefone": "", "centroCusto": "A3310020", "responsavel": "RÔMULO", "dataVisita": "", "status": "Concluída"}, {"numero": "26275664", "area": "T-07C-07E", "texto": "PINTURA DE TAG NA BV DO TANQUE", "dataSolicitacao": "2026-05-06", "solicitante": "ARGEL COSTA", "telefone": "", "centroCusto": "A3310020", "responsavel": "RÔMULO", "dataVisita": "", "status": "Concluída"}, {"numero": "26276552", "area": "PR-05A-01X", "texto": "SERVIÇO DE PINTURA", "dataSolicitacao": "2026-05-07", "solicitante": "JAQUELINE CRUZ MADEIRO OLIVEIRA", "telefone": "", "centroCusto": "A3311014", "responsavel": "RÔMULO", "dataVisita": "", "status": "Concluída"}, {"numero": "26282430", "area": "T-06C-02X", "texto": "Realizar pintura de proteção acoplamento", "dataSolicitacao": "2026-05-12", "solicitante": "MARCOS VINICIUS NEVES OLIVEIRA", "telefone": "", "centroCusto": "não identificado", "responsavel": "RICHARD", "dataVisita": "", "status": "Concluída"}, {"numero": "26285719", "area": "PR-71A-01X", "texto": "PINTURA DA PRATELEIRA DA OFICINA", "dataSolicitacao": "2026-05-14", "solicitante": "ICARO", "telefone": "", "centroCusto": "A3311100", "responsavel": "RÔMULO", "dataVisita": "", "status": "Concluída"}, {"numero": "26290696", "area": "P-09D-03A", "texto": "PINTURA DA PLATAFORMA P-09D-03A", "dataSolicitacao": "2026-05-18", "solicitante": "LEANDRO MENDES", "telefone": "", "centroCusto": "A3310023", "responsavel": "RÔMULO", "dataVisita": "", "status": "Concluída"}, {"numero": "26140973", "area": "PR-97A-03B", "texto": "PRAÇA DE RESÍDUO RESTAURANTE EXPANSÃO.", "dataSolicitacao": "2026-01-26", "solicitante": "ERASMO PINTO", "telefone": "", "centroCusto": "A3306003", "responsavel": "RICHARD", "dataVisita": "", "status": "Concluída"}, {"numero": "26279479", "area": "C-020-04A", "texto": "REVITALIZA PINTURA CONTRA-PESO C-020-04A", "dataSolicitacao": "2026-05-09", "solicitante": "Welliton Do Carmo Ferreira", "telefone": "", "centroCusto": "não identificado", "responsavel": "JOÃO", "dataVisita": "", "status": "Concluída"}, {"numero": "26290033", "area": "SE-07D-2", "texto": "SE-07D-2 - PINTAR ESCADA DE ACESSO", "dataSolicitacao": "2026-05-18", "solicitante": "ROSE KELLY DIAS", "telefone": "", "centroCusto": "A3309008", "responsavel": "RICHARD", "dataVisita": "", "status": "Concluída"}, {"numero": "26295726", "area": "T-82C-05X", "texto": "PV-PINTURA DA PASSARELA DO CLARIFICADOR", "dataSolicitacao": "2026-05-21", "solicitante": "VICTOR MACIEL", "telefone": "", "centroCusto": "A3302023", "responsavel": "RICHARD", "dataVisita": "", "status": "Concluída"}, {"numero": "26297022", "area": "E-07B-01X", "texto": "DEMARCAÇÃO DE PISO", "dataSolicitacao": "2026-05-22", "solicitante": "FRANCISCO BITENCOURT", "telefone": "", "centroCusto": "A3312002", "responsavel": "RICHARD", "dataVisita": "", "status": "Concluída"}, {"numero": "26305404", "area": "RUA N", "texto": "Pintura Pipe Reck Rua N", "dataSolicitacao": "2026-05-28", "solicitante": "ADEMIR DE SANTANA RIBEIRO", "telefone": "", "centroCusto": "A3311059", "responsavel": "RICHARD", "dataVisita": "", "status": "Concluída"}, {"numero": "26317700", "area": "PR-71A-01X", "texto": "Pintura da Parede dos box de Solda", "dataSolicitacao": "2026-06-08", "solicitante": "INGRID DIAS SEABRA", "telefone": "", "centroCusto": "A3310012", "responsavel": "JOÃO", "dataVisita": "", "status": "Concluída"}, {"numero": "26324290", "area": "P-88A-03X", "texto": "REALIZAR PINTURA PROTEÇÃO P-88A-03X", "dataSolicitacao": "2026-06-13", "solicitante": "DARCIANE TOC", "telefone": "", "centroCusto": "Não identificado", "responsavel": "JOÃO", "dataVisita": "", "status": "Concluída"}, {"numero": "26359066", "area": "ER-03C-29", "texto": "Realizar pintura da remota ER-03C-29", "dataSolicitacao": "2026-07-10", "solicitante": "ÉRICO", "telefone": "", "centroCusto": "A3314008", "responsavel": "JOÃO", "dataVisita": "", "status": "Aberta"}, {"numero": "26358866", "area": "PR-57A-01", "texto": "PINTURA GERAL DO TURBO GERADOR", "dataSolicitacao": "2026-07-10", "solicitante": "TEODORICO", "telefone": "", "centroCusto": "A3311055", "responsavel": "JOÃO", "dataVisita": "", "status": "Aberta"}, {"numero": "26357890", "area": "PR-73A-01X", "texto": "PINTURA DA SALA DE CONTROLE 73", "dataSolicitacao": "2026-07-09", "solicitante": "DANIELLA", "telefone": "", "centroCusto": "A3310008", "responsavel": "JOÃO", "dataVisita": "", "status": "Aberta"}, {"numero": "26357544", "area": "E-14C-03B", "texto": "PINTURA TAMPAS DO TROCADOR TG 02", "dataSolicitacao": "2026-07-09", "solicitante": "TEODORICO", "telefone": "", "centroCusto": "HA-I246505-20-01", "responsavel": "RICHARD", "dataVisita": "", "status": "Concluída"}, {"numero": "26296932", "area": "PR-34E-04", "texto": "pintura  dos rack da oficina mp 1,2,3", "dataSolicitacao": "2026-05-22", "solicitante": "JOSIEL SILVA", "telefone": "", "centroCusto": "não identificado", "responsavel": "RICHARD", "dataVisita": "", "status": "Aberta"}, {"numero": "26356131", "area": "E-14X-01B", "texto": "CALD NR-13 C", "dataSolicitacao": "2026-07-08", "solicitante": "THACYLA SOUZA", "telefone": "", "centroCusto": "Não identificado", "responsavel": "JOÃO", "dataVisita": "", "status": "Aberta"}, {"numero": "26355988", "area": "T-07D-23X", "texto": "T-07D-23X realizar pintura", "dataSolicitacao": "2026-07-08", "solicitante": "Marcos Vinicius", "telefone": "", "centroCusto": "A3312008", "responsavel": "JOÃO", "dataVisita": "", "status": "Aberta"}, {"numero": "26273429", "area": "T-06C-11X", "texto": "PINTURA", "dataSolicitacao": "2026-05-05", "solicitante": "ANDRE LUIS OLIVEIRA DA CONCEICAO", "telefone": "", "centroCusto": "não identificado", "responsavel": "RICHARD", "dataVisita": "", "status": "Aberta"}, {"numero": "26359050", "area": "ER-03C-28", "texto": "Realizar pintura da remota ER-03C-28", "dataSolicitacao": "2026-07-10", "solicitante": "ÉRICO", "telefone": "", "centroCusto": "A3314008", "responsavel": "JOÃO", "dataVisita": "", "status": "Aberta"}, {"numero": "26344344", "area": "SE-07C-1", "texto": "REVITALIZAÇÃO DE PINTURA INTERNA NA SALA", "dataSolicitacao": "2026-06-29", "solicitante": "LUCIANO", "telefone": "", "centroCusto": "A3309008", "responsavel": "JOÃO", "dataVisita": "", "status": "Concluída"}, {"numero": "26344347", "area": "SE-07C-1", "texto": "Recuperação e Revitalização das grades d", "dataSolicitacao": "2026-06-29", "solicitante": "LUCIANO", "telefone": "", "centroCusto": "A3309008", "responsavel": "JOÃO", "dataVisita": "", "status": "Aberta"}, {"numero": "26341445", "area": "E-14D-11C", "texto": "Pintura da plataforma torre de resfriame", "dataSolicitacao": "2026-06-26", "solicitante": "TEODORICO", "telefone": "", "centroCusto": "A3301014", "responsavel": "JOÃO", "dataVisita": "", "status": "Aberta"}, {"numero": "26328435", "area": "HV-82C-005", "texto": "#PINTURA NA BASE DA COMPORTA HV-82C-005", "dataSolicitacao": "2026-06-16", "solicitante": "ROBERTO SILVA", "telefone": "", "centroCusto": "Não identificado", "responsavel": "RICHARD", "dataVisita": "", "status": "Aberta"}, {"numero": "26328454", "area": "HV-82C-13B", "texto": "#PINTURA NA BASE DA COMPORTA HV-82C-13B", "dataSolicitacao": "2026-06-16", "solicitante": "ROBERTO SILVA", "telefone": "", "centroCusto": "Não identificado", "responsavel": "RICHARD", "dataVisita": "", "status": "Aberta"}, {"numero": "26328354", "area": "E-14A-17B", "texto": "#PDE CALD NR-13 C", "dataSolicitacao": "2026-06-16", "solicitante": "THACYLA SOUZA", "telefone": "", "centroCusto": "Não identificado", "responsavel": "JOÃO", "dataVisita": "2026-08-17", "status": "Aberta"}, {"numero": "26328302", "area": "E-57A-02X", "texto": "REALIZAR PINTURA CONTRA OXIDAÇÃO DA GRAD", "dataSolicitacao": "2026-06-16", "solicitante": "THACYLA SOUZA", "telefone": "", "centroCusto": "Não identificado", "responsavel": "JOÃO", "dataVisita": "2026-08-17", "status": "Aberta"}, {"numero": "26328330", "area": "E-57A-02X", "texto": "REALIZAR PINRURA ESCADA MARINHEIRO  LADO", "dataSolicitacao": "2026-06-16", "solicitante": "THACYLA SOUZA", "telefone": "", "centroCusto": "Não identificado", "responsavel": "JOÃO", "dataVisita": "2026-08-17", "status": "Aberta"}, {"numero": "26328326", "area": "E-57A-02X", "texto": "REALIZAR PINTURA CONTRA CORROSÃO NA  VIG", "dataSolicitacao": "2026-06-16", "solicitante": "THACYLA SOUZA", "telefone": "", "centroCusto": "Não identificado", "responsavel": "JOÃO", "dataVisita": "2026-08-17", "status": "Aberta"}, {"numero": "26328324", "area": "E-57A-02X", "texto": "REALIZAR PINTURA CONTRA OXIDAÇÃO DA PLAT", "dataSolicitacao": "2026-06-16", "solicitante": "THACYLA SOUZA", "telefone": "", "centroCusto": "Não identificado", "responsavel": "JOÃO", "dataVisita": "2026-08-17", "status": "Aberta"}, {"numero": "26328150", "area": "P-06C-14X", "texto": "Realizar pintura da bomba poço", "dataSolicitacao": "2026-06-16", "solicitante": "Marcos Vinicius", "telefone": "", "centroCusto": "Não identificado", "responsavel": "JOÃO", "dataVisita": "", "status": "Aberta"}, {"numero": "26327207", "area": "TF-07D-02B", "texto": "REVITALIZAÇÃO TRANFORMADOR TF-07D-02B", "dataSolicitacao": "2026-06-15", "solicitante": "LUCIANO FERREIRA", "telefone": "", "centroCusto": "Não identificado", "responsavel": "JOÃO", "dataVisita": "", "status": "Aberta"}, {"numero": "26359485", "area": "PR-28A-01X", "texto": "RLZ. PINT. DE SINALIZAÇÃO SEG. SALA EXT.", "dataSolicitacao": "2026-07-11", "solicitante": "ALEX LIMA", "telefone": "", "centroCusto": "A3310005", "responsavel": "JOÃO", "dataVisita": "", "status": "Aberta"}, {"numero": "26324080", "area": "PR-34E-01", "texto": "PINTURA DA SALA GERENCIAL DO FILTRO PREN", "dataSolicitacao": "2026-06-12", "solicitante": "HELAINE SILVA", "telefone": "", "centroCusto": "A3311048", "responsavel": "JOÃO", "dataVisita": "", "status": "Aberta"}, {"numero": "26362049", "area": "PR-34E-01", "texto": "solicito pintura na sala do kanban", "dataSolicitacao": "2026-07-13", "solicitante": "helaine silva", "telefone": "", "centroCusto": "A3313020", "responsavel": "JOÃO", "dataVisita": "2026-07-23", "status": "Aberta"}, {"numero": "26208908", "area": "E-03D-20D", "texto": "corrosão costado", "dataSolicitacao": "2026-03-17", "solicitante": "CARLOS QUEIROZ", "telefone": "", "centroCusto": "A3314001", "responsavel": "RÔMULO", "dataVisita": "", "status": "Aberta"}, {"numero": "26347348", "area": "PR-72A-02X", "texto": "PINT. PARTE DA PLACA FORRO REST. CENTRAL", "dataSolicitacao": "2026-07-01", "solicitante": "ERASMO", "telefone": "", "centroCusto": "A1320002", "responsavel": "RICHARD", "dataVisita": "", "status": "Aberta"}, {"numero": "26188283", "area": "PR-34E-04", "texto": "Fazer a pintura do prédio da manutenção", "dataSolicitacao": "2026-03-02", "solicitante": "RHUD RODRIGUES", "telefone": "", "centroCusto": "A3311048", "responsavel": "RICHARD", "dataVisita": "", "status": "Aberta"}, {"numero": "26370624", "area": "E-14C-03B", "texto": "Pintura da plataforma ALSTOM B", "dataSolicitacao": "2026-07-20", "solicitante": "TEODORICO", "telefone": "", "centroCusto": "A3301012", "responsavel": "JOÃO", "dataVisita": "", "status": "Aberta"}, {"numero": "26371676", "area": "PR-07C-02X", "texto": "PINTURA GERAL", "dataSolicitacao": "2026-07-21", "solicitante": "Francisco Bitencourt", "telefone": "", "centroCusto": "A3312008", "responsavel": "JOÃO", "dataVisita": "2026-07-22", "status": "Aberta"}, {"numero": "26371723", "area": "PR-72A-01X", "texto": "manutenção de pintura da sala vip", "dataSolicitacao": "2026-07-21", "solicitante": "Krishna Mikaelly Fonseca", "telefone": "", "centroCusto": "A3306003", "responsavel": "JOÃO", "dataVisita": "", "status": "Aberta"}, {"numero": "26375397", "area": "P-04A-04X", "texto": "PINTURA B-2692 BOMBA POÇO 4ANL-VN", "dataSolicitacao": "2026-07-23", "solicitante": "Icaro Oliveira", "telefone": "", "centroCusto": "A3111002", "responsavel": "RICHARD", "dataVisita": "", "status": "Concluída"}, {"numero": "26363138", "area": "E-49A-07X", "texto": "RECUPERAR PINTURA EXTERNA DO FILTRO", "dataSolicitacao": "2026-07-14", "solicitante": "MARCIO JOSE", "telefone": "", "centroCusto": "A3303023", "responsavel": "RICHARD", "dataVisita": "", "status": "Aberta"}, {"numero": "26368853", "area": "C-87A-01X", "texto": "REVITALIZAR PINTURA TORRE DO CONTRA PESO", "dataSolicitacao": "2026-07-18", "solicitante": "DARCIANE SOUZA", "telefone": "", "centroCusto": "A3303023", "responsavel": "RICHARD", "dataVisita": "", "status": "Aberta"}, {"numero": "26382153", "area": "T-03D-05E", "texto": "costado coroido", "dataSolicitacao": "2026-07-29", "solicitante": "CARLOS QUEIROZ", "telefone": "", "centroCusto": "A3314001", "responsavel": "RÔMULO", "dataVisita": "", "status": "Aberta"}, {"numero": "26382071", "area": "T-03E-05A", "texto": "costado coroido", "dataSolicitacao": "2026-07-29", "solicitante": "CARLOS QUEIROZ", "telefone": "", "centroCusto": "A3314001", "responsavel": "RÔMULO", "dataVisita": "", "status": "Aberta"}, {"numero": "26381953", "area": "PR-73A-01X", "texto": "PINTURA ÁREA 73 GTEC", "dataSolicitacao": "2026-07-29", "solicitante": "KAITY", "telefone": "", "centroCusto": "A3307001", "responsavel": "RÔMULO", "dataVisita": "2026-08-04", "status": "Aberta"}, {"numero": "26364652", "area": "P-48D-02E", "texto": "PINTURA BOMBA VACUO CL-4002/4", "dataSolicitacao": "2026-07-15", "solicitante": "ICARO", "telefone": "", "centroCusto": "Não identificado", "responsavel": "RICHARD", "dataVisita": "", "status": "Concluída"}, {"numero": "26376462", "area": "T-49D-01X", "texto": "REVITALIZAR PINTURA GUARDA CORPO SILO D", "dataSolicitacao": "2026-07-24", "solicitante": "RENAN MENEZES", "telefone": "", "centroCusto": "A3303023", "responsavel": "JOÃO", "dataVisita": "", "status": "Aberta"}, {"numero": "26376589", "area": "T-03C-07X", "texto": "SOLCIITO PINTURA", "dataSolicitacao": "2026-07-24", "solicitante": "MARCOS COSTA", "telefone": "", "centroCusto": "A3314001", "responsavel": "RÔMULO", "dataVisita": "", "status": "Aberta"}, {"numero": "26377605", "area": "FM-87D-003", "texto": "REVITALIZAR PINTURA GUARDA CORPO FILTRO", "dataSolicitacao": "2026-07-25", "solicitante": "WELLINTON INSPETOR", "telefone": "", "centroCusto": "A3303023", "responsavel": "JOÃO", "dataVisita": "", "status": "Aberta"}, {"numero": "26379084", "area": "T-06C-10X", "texto": "SERVIÇO DE PINTURA", "dataSolicitacao": "2026-07-27", "solicitante": "Francisco Bitencourt", "telefone": "", "centroCusto": "A3312010", "responsavel": "JOÃO", "dataVisita": "", "status": "Aberta"}, {"numero": "26379085", "area": "T-07C-15E", "texto": "SERVIÇO DE PINTURA", "dataSolicitacao": "2026-07-27", "solicitante": "Francisco Bitencourt", "telefone": "", "centroCusto": "A3312010", "responsavel": "RÔMULO", "dataVisita": "", "status": "Aberta"}, {"numero": "26382104", "area": "E-03C-20B", "texto": "interno corroído", "dataSolicitacao": "2026-07-29", "solicitante": "CARLOS QUEIROZ", "telefone": "", "centroCusto": "A3314001", "responsavel": "RÔMULO", "dataVisita": "", "status": "Aberta"}, {"numero": "26382106", "area": "E-03C-20D", "texto": "interno corroído", "dataSolicitacao": "2026-07-29", "solicitante": "CARLOS QUEIROZ", "telefone": "", "centroCusto": "A3314001", "responsavel": "RÔMULO", "dataVisita": "", "status": "Aberta"}, {"numero": "26399445", "area": "C-03E-01C", "texto": "correia 01 Filtro 11 precisa de pintura", "dataSolicitacao": "2026-08-12", "solicitante": "#VALUE!", "telefone": "", "centroCusto": "", "responsavel": "", "dataVisita": "", "status": "Aberta"}, {"numero": "26398606", "area": "FM-020-002", "texto": "REALIZAR PINTURA PROTEÇOES  FM-020--002", "dataSolicitacao": "2026-08-12", "solicitante": "#VALUE!", "telefone": "", "centroCusto": "", "responsavel": "", "dataVisita": "", "status": "Aberta"}, {"numero": "26398210", "area": "PR-71A-01X", "texto": "Demarcação de extintor de incêndio", "dataSolicitacao": "2026-08-11", "solicitante": "", "telefone": "", "centroCusto": "", "responsavel": "", "dataVisita": "", "status": "Aberta"}, {"numero": "26398073", "area": "FM-87D-002", "texto": "REALIZAR PINTURA PROTEÇOES  FM-87D-002", "dataSolicitacao": "2026-08-11", "solicitante": "", "telefone": "", "centroCusto": "", "responsavel": "", "dataVisita": "", "status": "Aberta"}, {"numero": "26398533", "area": "HYAL-PORT-DSAG-D03C", "texto": "PINTURA DA AREA 03C", "dataSolicitacao": "2026-08-11", "solicitante": "", "telefone": "", "centroCusto": "", "responsavel": "JOÃO", "dataVisita": "2026-08-17", "status": "Aberta"}, {"numero": "26398537", "area": "HYAL-PORT-DSAG-D03D", "texto": "PINTURA DA AREA 03D", "dataSolicitacao": "2026-08-11", "solicitante": "", "telefone": "", "centroCusto": "", "responsavel": "JOÃO", "dataVisita": "2026-08-17", "status": "Aberta"}, {"numero": "26398538", "area": "HYAL-PORT-DSAG-D03E", "texto": "PINTURA DA AREA 03E", "dataSolicitacao": "2026-08-11", "solicitante": "", "telefone": "", "centroCusto": "", "responsavel": "JOÃO", "dataVisita": "2026-08-17", "status": "Aberta"}, {"numero": "26392692", "area": "HYAL-OFCE-MECA", "texto": "Pintura das Bancadas de manutenção OFC", "dataSolicitacao": "2026-08-06", "solicitante": "", "telefone": "", "centroCusto": "", "responsavel": "JOÃO", "dataVisita": "2026-08-13", "status": "Aberta"}, {"numero": "26392691", "area": "HYAL-OFCE-MECA", "texto": "Pintura dos Tornos e Maquinas da OFC", "dataSolicitacao": "2026-08-06", "solicitante": "", "telefone": "", "centroCusto": "", "responsavel": "JOÃO", "dataVisita": "2026-08-13", "status": "Aberta"}, {"numero": "26389836", "area": "CN-87D-003", "texto": "PINTURA PROTEÇÃO SOPRADOR  CALHAS CN-03", "dataSolicitacao": "2026-08-05", "solicitante": "", "telefone": "", "centroCusto": "", "responsavel": "", "dataVisita": "", "status": "Aberta"}, {"numero": "26389873", "area": "E-57C-02X", "texto": "Pintura BV trocador de calor do gerador", "dataSolicitacao": "2026-08-04", "solicitante": "", "telefone": "", "centroCusto": "", "responsavel": "JOSÉ", "dataVisita": "2026-08-13", "status": "Aberta"}, {"numero": "26389487", "area": "P-48D-02B", "texto": "APLICAR TRATAMENTO DE SUPERFÍCIE, PROTEÇ", "dataSolicitacao": "2026-08-04", "solicitante": "", "telefone": "", "centroCusto": "", "responsavel": "JOÃO", "dataVisita": "2026-08-13", "status": "Aberta"}, {"numero": "26388294", "area": "PR-03E-02X", "texto": "Pintura piso e containers do desaguament", "dataSolicitacao": "2026-08-03", "solicitante": "", "telefone": "", "centroCusto": "", "responsavel": "LUCAS", "dataVisita": "2024-08-12", "status": "Aberta"}, {"numero": "26385785", "area": "FM-87D-003", "texto": "REVITALIZAR PINTURA PULMÃO AR FM-87D-003", "dataSolicitacao": "2026-08-01", "solicitante": "", "telefone": "", "centroCusto": "", "responsavel": "", "dataVisita": "", "status": "Aberta"}, {"numero": "26384369", "area": "C-020-04B", "texto": "REVITALIZA PINTURA PROTEÇÃO C-020-04B", "dataSolicitacao": "2026-07-31", "solicitante": "", "telefone": "", "centroCusto": "", "responsavel": "", "dataVisita": "", "status": "Aberta"}, {"numero": "26385645", "area": "CN-87D-003", "texto": "REVITALIZAR PINTURA BERÇO 201 CN-02", "dataSolicitacao": "2026-07-31", "solicitante": "", "telefone": "", "centroCusto": "", "responsavel": "", "dataVisita": "", "status": "Aberta"}, {"numero": "26385531", "area": "B-02B-01A", "texto": "pintura do corrimao da cadeia da calcina", "dataSolicitacao": "2026-07-31", "solicitante": "", "telefone": "", "centroCusto": "", "responsavel": "LUCAS", "dataVisita": "", "status": "Aberta"}, {"numero": "26384264", "area": "FT-04A-02A", "texto": "tratamento e pintura .", "dataSolicitacao": "2026-07-30", "solicitante": "", "telefone": "", "centroCusto": "", "responsavel": "RICHARD", "dataVisita": "", "status": "Aberta"}, {"numero": "26383541", "area": "T-06C-10X", "texto": "SERVIÇO DE PINTURA", "dataSolicitacao": "2026-07-30", "solicitante": "", "telefone": "", "centroCusto": "", "responsavel": "JOÃO", "dataVisita": "2026-08-17", "status": "Aberta"}];
-const INITIAL_ORDENS = [{"numero": "110396744", "area": "UTILIDADES MANUT.", "descricao": "PINTURA TAMPAS PROTEÇÃO TG 02", "emissao": "2026-07-27", "responsavel": "ALEX LIMA"}, {"numero": "108205249", "area": "ESTAÇÃO EFLUENTES", "descricao": "PINTURA DE TAG E CATEGORIA DO TANQUE 14A", "emissao": "2023-08-01", "responsavel": ""}, {"numero": "109029611", "area": "COMERCIAL", "descricao": "PINTURA TOTAL TORRE CONTRAPESO C87A01X", "emissao": "2024-09-18", "responsavel": ""}, {"numero": "109053343", "area": "GEMAN VERMELHA", "descricao": "pintar proteções laterais do contrapeso", "emissao": "2024-09-30", "responsavel": ""}, {"numero": "109053347", "area": "GEMAN VERMELHA", "descricao": "pintar proteções laterais do contrapeso", "emissao": "2024-09-30", "responsavel": "A705573"}, {"numero": "109075528", "area": "COMERCIAL", "descricao": "PINTURA TOTAL TORRE CONTRAPESO C49C03X", "emissao": "2024-10-11", "responsavel": ""}, {"numero": "109081043", "area": "GEMAN BRANCA", "descricao": "PINTURA VASO C realizar a pintura.", "emissao": "2024-10-14", "responsavel": "A705573"}, {"numero": "109081111", "area": "COMERCIAL", "descricao": "PINTURA TOTAL TORRE CONTRAPESO C87A09X", "emissao": "2024-10-14", "responsavel": ""}, {"numero": "109081113", "area": "ESTAÇÃO EFLUENTES", "descricao": "Tratamento Anticorrosivo Estrutura", "emissao": "2024-10-14", "responsavel": "A817043"}, {"numero": "109128466", "area": "GEMAN VERMELHA", "descricao": "PINT E TRAT NA ÁREA DO CONTRA-PESO", "emissao": "2024-11-05", "responsavel": "SERGIO FEIO"}, {"numero": "109129853", "area": "COMERCIAL", "descricao": "PINTURA ACESSO CABINE MOEGA HIDRATO", "emissao": "2024-11-06", "responsavel": "JORDANA"}, {"numero": "109154900", "area": "DESAGUAMENTO MANUT.", "descricao": "PINTAR PROTEÇÃO DA UNIDADE HIDRÁULICA", "emissao": "2024-11-19", "responsavel": "TEODORICO"}, {"numero": "109154904", "area": "DESAGUAMENTO MANUT.", "descricao": "PINTAR PROTEÇÃO DA UNIDADE HIDRÁULICA", "emissao": "2024-11-19", "responsavel": ""}, {"numero": "109154905", "area": "DESAGUAMENTO MANUT.", "descricao": "PINTAR PROTEÇÃO DA UNIDADE HIDRÁULICA", "emissao": "2024-11-19", "responsavel": "A137285"}, {"numero": "109157536", "area": "GEPOR MANUT.", "descricao": "PINTURA TOTAL TORRE CONTRAPESO C-02A-01A", "emissao": "2024-11-21", "responsavel": "A137285"}, {"numero": "109159900", "area": "DESAGUAMENTO MANUT.", "descricao": "PINTAR PROTEÇÃO DA UNIDADE HIDRÁULICA", "emissao": "2024-11-22", "responsavel": "TEODORICO"}, {"numero": "109185591", "area": "COMERCIAL", "descricao": "PINTURA TOTAL TORRE CONTRAPESO C-12A-07X", "emissao": "2024-12-05", "responsavel": "A137285"}, {"numero": "109185593", "area": "COMERCIAL", "descricao": "PINTURA TOTAL TORRE CONTRAPESO C-12A-01X", "emissao": "2024-12-05", "responsavel": "143596"}, {"numero": "109196154", "area": "DESAGUAMENTO MANUT.", "descricao": "Pintura guarda corpo 3C escada principal", "emissao": "2024-12-10", "responsavel": "A824853"}, {"numero": "109298658", "area": "FILTRO PRENSA", "descricao": "PINTURA DO CONTEINER AO LADO DA 02B", "emissao": "2025-02-03", "responsavel": "ADINAILDO"}, {"numero": "109298662", "area": "ESTAÇÃO EFLUENTES", "descricao": "PV PINTURA DE TAG T-82C-15A", "emissao": "2025-02-03", "responsavel": ""}, {"numero": "109377577", "area": "GEMAN VERMELHA", "descricao": "REALIZAR TRATAMENTO DE SUPERFICIE E PINT", "emissao": "2025-03-11", "responsavel": "127874"}, {"numero": "109377613", "area": "GEMAN BRANCA", "descricao": "GUARDA CORPO COM CORROSÃO (PINTURA)", "emissao": "2025-03-11", "responsavel": "A223143"}, {"numero": "109406917", "area": "GESTÃO DE CONTRATOS", "descricao": "DEMARCAÇÃO E PINTURA DA PASSARELA", "emissao": "2025-03-26", "responsavel": "127874"}, {"numero": "109460546", "area": "GEMAN VERMELHA", "descricao": "Pintura de guarda corpo", "emissao": "2025-04-22", "responsavel": "GEAN JACOB"}, {"numero": "109487443", "area": "ESTAÇÃO EFLUENTES", "descricao": "PV PINTURA DE TAG DO TANQUE T-82D-015", "emissao": "2025-05-05", "responsavel": "A853062"}, {"numero": "109531339", "area": "COMERCIAL", "descricao": "PINTURA DA SALA ADM NA ÁREA 12", "emissao": "2025-05-28", "responsavel": "A152536"}, {"numero": "109541420", "area": "ESTAÇÃO EFLUENTES", "descricao": "PV TRAT MEC PINTU  CAIXA 18 T-82C-18X", "emissao": "2025-06-02", "responsavel": "A152536"}, {"numero": "109541422", "area": "GESTÃO DE CONTRATOS", "descricao": "PINTURA DA PAREDE", "emissao": "2025-06-02", "responsavel": ""}, {"numero": "109541424", "area": "GEMAN BRANCA", "descricao": "Realizar pintura interna e externa", "emissao": "2025-06-02", "responsavel": ""}, {"numero": "109541425", "area": "GESTÃO DE CONTRATOS", "descricao": "FAZER PINTURA INTERNA DO REST. PORTO", "emissao": "2025-06-02", "responsavel": ""}, {"numero": "109541472", "area": "CLARIFICAÇÃO", "descricao": "SOLICITO SERVIÇO DE PINTURA E REVITALIZA", "emissao": "2025-06-02", "responsavel": ""}, {"numero": "109541473", "area": "GESTÃO DE CONTRATOS", "descricao": "PINTURA ÁREA G PISO INTERNO ALMOXARIFDO", "emissao": "2025-06-02", "responsavel": ""}, {"numero": "109562909", "area": "GEMAN BRANCA", "descricao": "Orçamento para Pintura de Prime", "emissao": "2025-06-10", "responsavel": ""}, {"numero": "109612366", "area": "CLARIFICAÇÃO", "descricao": "SOLIC.DEMARCA.A5ACLARIFICAÇÃO", "emissao": "2025-07-07", "responsavel": "ERASMO"}, {"numero": "109871440", "area": "CLARIFICAÇÃO", "descricao": "SOLIC.PINT.MALÃO DA SAL.28C.CLARIF", "emissao": "2025-11-17", "responsavel": ""}, {"numero": "109718598", "area": "UTILIDADES MANUT.", "descricao": "Pintura de grade L. Norte - E-57A-02X", "emissao": "2025-09-01", "responsavel": "LUZINETE"}, {"numero": "109732180", "area": "GEMAN VERMELHA", "descricao": "T-04C-01A PINTURA DA BACIA DO TAP", "emissao": "2025-09-08", "responsavel": "A223143"}, {"numero": "110255931", "area": "DESAGUAMENTO OPER.", "descricao": "PINTURA E DEMARCAÇÕES DE PISO", "emissao": "2026-05-18", "responsavel": "A223143"}, {"numero": "109788901", "area": "ESTAÇÃO EFLUENTES", "descricao": "PV TRAT MEC E PINTURA DO TANQUE T82C-09B", "emissao": "2025-10-06", "responsavel": "A223143"}, {"numero": "109792740", "area": "ESTAÇÃO EFLUENTES", "descricao": "PV PINTURA EXT TANQUE DE FIBRA T-82C-10A", "emissao": "2025-10-08", "responsavel": "A223143"}, {"numero": "109830638", "area": "DESAGUAMENTO MANUT.", "descricao": "ESCADA (CORRIMÃO) PINTURA DANIFICADA", "emissao": "2025-10-27", "responsavel": ""}, {"numero": "109830639", "area": "DESAGUAMENTO MANUT.", "descricao": "teto do tanque com corrosaão", "emissao": "2025-10-27", "responsavel": ""}, {"numero": "109830641", "area": "DESAGUAMENTO MANUT.", "descricao": "tanque com costado corroído", "emissao": "2025-10-27", "responsavel": ""}, {"numero": "109708735", "area": "GEMAN BRANCA", "descricao": "Pintura geral da baia da caldeiraira", "emissao": "2025-08-27", "responsavel": ""}, {"numero": "109897604", "area": "GESTÃO DE CONTRATOS", "descricao": "Adequação das baias dos trafos da 97:", "emissao": "2025-11-28", "responsavel": "217191"}, {"numero": "109897605", "area": "GESTÃO DE CONTRATOS", "descricao": "Pitura de baia de transformador", "emissao": "2025-11-28", "responsavel": "A223143"}, {"numero": "109897657", "area": "GEMAN BRANCA", "descricao": "REALIZAR PINTURA ANTI-CORROSIVA", "emissao": "2025-11-28", "responsavel": "A223143"}, {"numero": "109902698", "area": "GESTÃO DE CONTRATOS", "descricao": "PINTURA DA SALA DE TI, A73, SEGUNDO PAV.", "emissao": "2025-12-01", "responsavel": "MAURO TAVARE"}, {"numero": "109902704", "area": "GESTÃO DE CONTRATOS", "descricao": "Adequação das baias dos trafos da 97:", "emissao": "2025-12-01", "responsavel": "A850278"}, {"numero": "109916498", "area": "GEMAN BRANCA", "descricao": "Pintura da ferramentaria da área 48D", "emissao": "2025-12-08", "responsavel": "LORENA"}, {"numero": "109916504", "area": "GEMAN BRANCA", "descricao": "P-07C-01B serviço de pintura", "emissao": "2025-12-08", "responsavel": "CAIO LUZ"}, {"numero": "109916506", "area": "GEMAN BRANCA", "descricao": "Pintura da estação de EBTV HE's 4 e 5", "emissao": "2025-12-08", "responsavel": "A223807"}, {"numero": "109916528", "area": "GEMAN BRANCA", "descricao": "Serviço de pintura área 7C", "emissao": "2025-12-08", "responsavel": "A223807"}, {"numero": "109916531", "area": "GEMAN BRANCA", "descricao": "P-07C-01A serviço de pintura", "emissao": "2025-12-08", "responsavel": "ARGEL"}, {"numero": "109916538", "area": "GEMAN BRANCA", "descricao": "Pintura da ferramentaria do topo", "emissao": "2025-12-08", "responsavel": "MARCIO JOSE"}, {"numero": "109916541", "area": "GEMAN BRANCA", "descricao": "Pintura da estação de EBTV HE's 6 e 7", "emissao": "2025-12-08", "responsavel": "LIZIANE"}, {"numero": "109916545", "area": "GEMAN BRANCA", "descricao": "Serviço de pintura na estação de EBTV", "emissao": "2025-12-08", "responsavel": "ADEMIR"}, {"numero": "109916546", "area": "GEMAN BRANCA", "descricao": "Serviço de pintura na estação de EBTV", "emissao": "2025-12-08", "responsavel": "A850278"}, {"numero": "109921506", "area": "GESTÃO DE CONTRATOS", "descricao": "Pintura de parede", "emissao": "2025-12-10", "responsavel": ""}, {"numero": "109921570", "area": "ESTAÇÃO EFLUENTES", "descricao": "Pintura de tubulação atras da área 38", "emissao": "2025-12-10", "responsavel": ""}, {"numero": "109921573", "area": "UTILIDADES MANUT.", "descricao": "PINTURA DE BASE DE SUSTENTAÇÃ F-57D-11X", "emissao": "2025-12-10", "responsavel": "A151531"}, {"numero": "109775985", "area": "GEMAN BRANCA", "descricao": "REALIZAR PINTURA NA ESCADA DE ACESSO", "emissao": "2025-09-29", "responsavel": ""}, {"numero": "109930865", "area": "COMERCIAL", "descricao": "REALIZAR PINTURA DO VASO", "emissao": "2025-12-15", "responsavel": "JACQUELINE"}, {"numero": "109930869", "area": "COMERCIAL", "descricao": "REALIZAR PINTURA DO VASO", "emissao": "2025-12-15", "responsavel": "A135746"}, {"numero": "109930872", "area": "COMERCIAL", "descricao": "REALIZAR PINTURA DO VASO", "emissao": "2025-12-15", "responsavel": ""}, {"numero": "109923007", "area": "GEMAN BRANCA", "descricao": "REALIZAR PINTURA ANTI-CORROSIVA", "emissao": "2025-12-11", "responsavel": ""}, {"numero": "109930898", "area": "COMERCIAL", "descricao": "REALIZAR PINTURA DO VASO - T-49B-01A", "emissao": "2025-12-15", "responsavel": ""}, {"numero": "109944495", "area": "UTILIDADES MANUT.", "descricao": "PINTAR NUMERAÇÃO DE IDENTIFICAÇÃO", "emissao": "2025-12-22", "responsavel": "MARIO NETO"}, {"numero": "109944532", "area": "GEMAN BRANCA", "descricao": "REALIZAR PINTURA ANTI-CORROSIVA", "emissao": "2025-12-22", "responsavel": "MARIO NETO"}, {"numero": "109944534", "area": "GEMAN BRANCA", "descricao": "REALIZAR PINTURA ANTI-CORROSIVA", "emissao": "2025-12-22", "responsavel": ""}, {"numero": "109944538", "area": "UTILIDADES MANUT.", "descricao": "PINTAR NUMERAÇÃO DE IDENTIFICAÇÃO", "emissao": "2025-12-22", "responsavel": "SALATIEL"}, {"numero": "109955729", "area": "GEMAN BRANCA", "descricao": "PINTURA DE TAG E CATEGORIA DO VASO", "emissao": "2025-12-29", "responsavel": "SALATIEL"}, {"numero": "109955730", "area": "GEMAN BRANCA", "descricao": "PINTURA DE TAG E CATEGORIA DO VASO", "emissao": "2025-12-29", "responsavel": "SALATIEL"}, {"numero": "109955733", "area": "GEMAN BRANCA", "descricao": "PINTURA DE TAG E CATEGORIA DO VASO", "emissao": "2025-12-29", "responsavel": "A223143"}, {"numero": "109955735", "area": "GEMAN BRANCA", "descricao": "PINTURA DE TAG E CATEGORIA DO VASO", "emissao": "2025-12-29", "responsavel": "A223143"}, {"numero": "109955738", "area": "GEMAN BRANCA", "descricao": "PINTURA DE TAG E CATEGORIA DO VASO", "emissao": "2025-12-29", "responsavel": "FELIX"}, {"numero": "109955741", "area": "GEMAN BRANCA", "descricao": "PINTURA DE TAG E CATEGORIA DO VASO", "emissao": "2025-12-29", "responsavel": "A223591"}, {"numero": "109955745", "area": "GEMAN BRANCA", "descricao": "PINTURA DE TAG E CATEGORIA DO VASO", "emissao": "2025-12-29", "responsavel": ""}, {"numero": "109955867", "area": "GEMAN BRANCA", "descricao": "PINTURA DE TAG E CATEGORIA E EXTERNO", "emissao": "2025-12-29", "responsavel": ""}, {"numero": "109955871", "area": "GEMAN BRANCA", "descricao": "PINTURA DE TAG E CATEGORIA DO VASO", "emissao": "2025-12-29", "responsavel": ""}, {"numero": "109955872", "area": "GEMAN BRANCA", "descricao": "PINTURA DE TAG E CATEGORIA DO VASO", "emissao": "2025-12-29", "responsavel": "A223591"}, {"numero": "109955876", "area": "GEMAN BRANCA", "descricao": "PINTURA DE TAG E CATEGORIA DO VASO", "emissao": "2025-12-29", "responsavel": "127874"}, {"numero": "109955879", "area": "GEMAN BRANCA", "descricao": "PINTURA DE TAG E CATEGORIA DO VASO", "emissao": "2025-12-29", "responsavel": "127874"}, {"numero": "109955884", "area": "GEMAN BRANCA", "descricao": "PINTURA DE TAG E CATEGORIA DO VASO", "emissao": "2025-12-29", "responsavel": "127874"}, {"numero": "109955912", "area": "GEMAN BRANCA", "descricao": "PINTURA DE TAG E CATEGORIA DO VASO", "emissao": "2025-12-29", "responsavel": "A223591"}, {"numero": "110242079", "area": "GEMAN BRANCA", "descricao": "REALIZAR PINTURA ANTI-CORROSIVA", "emissao": "2026-05-11", "responsavel": ""}, {"numero": "110245914", "area": "GEMAN BRANCA", "descricao": "PINTURA NOS PONTOS COM CORROSÃO LAUDO", "emissao": "2026-05-13", "responsavel": ""}, {"numero": "110245915", "area": "GEMAN BRANCA", "descricao": "PINTURA NO TAMPO SUPERIOR LAUDO", "emissao": "2026-05-13", "responsavel": ""}, {"numero": "110255933", "area": "GEMAN BRANCA", "descricao": "REALIZAR PINTURA ANTICORROSIVA ESCADA", "emissao": "2026-05-18", "responsavel": "A223143"}, {"numero": "110255916", "area": "COMERCIAL", "descricao": "RECUP PINTURA PROTEÇÃO ESCADAS ACESSO", "emissao": "2026-05-18", "responsavel": ""}, {"numero": "110255918", "area": "COMERCIAL", "descricao": "RECUPERAR PINTURA DA PROTEÇÃO DAS POLIAS", "emissao": "2026-05-18", "responsavel": ""}, {"numero": "110255919", "area": "COMERCIAL", "descricao": "RECUPERAR PINTURA DO VASO T-49A-07A", "emissao": "2026-05-18", "responsavel": "A223143"}, {"numero": "110255920", "area": "COMERCIAL", "descricao": "RECUPERAR PINTURA PROTEÇÕES CARRO TENSOR", "emissao": "2026-05-18", "responsavel": "A223143"}, {"numero": "110255921", "area": "COMERCIAL", "descricao": "PINTURA DAS PROTEÇÕES DO SOPRADOR", "emissao": "2026-05-18", "responsavel": "A223143"}, {"numero": "110255924", "area": "GEMAN VERMELHA", "descricao": "PINTURA DE CAÇAMBA DE RESÍDUO", "emissao": "2026-05-18", "responsavel": "A223143"}, {"numero": "110142049", "area": "GEMAN BRANCA", "descricao": "REALIZAR PINTURA DE TAG E CATEGORIA", "emissao": "2026-03-23", "responsavel": "A223591"}, {"numero": "110012615", "area": "GEMAN BRANCA", "descricao": "Pintura de colunas na área 30AB", "emissao": "2026-01-23", "responsavel": "A223143"}, {"numero": "110301754", "area": "GESTÃO DE CONTRATOS", "descricao": "REMOÇÃO E PINTURA DE PISO LABORATÓRIO", "emissao": "2026-06-08", "responsavel": "A223143"}, {"numero": "110351606", "area": "GESTÃO DE CONTRATOS", "descricao": "PINTURA CALDERARIA CONFORME VISITA", "emissao": "2026-07-04", "responsavel": "A223143"}, {"numero": "110356650", "area": "UTILIDADES MANUT.", "descricao": "Pintura da caldeiraria 57D", "emissao": "2026-07-06", "responsavel": "A223591"}, {"numero": "110142002", "area": "GEMAN BRANCA", "descricao": "TL-07A-08X EFETUAR PINTURA NO PAINEL ELE", "emissao": "2026-03-23", "responsavel": "A223591"}, {"numero": "110142005", "area": "GEMAN BRANCA", "descricao": "Realizar pintura anti-corrosiva", "emissao": "2026-03-23", "responsavel": "A223591"}, {"numero": "110018575", "area": "GEMAN BRANCA", "descricao": "Realizar pintura anti-corrosiva", "emissao": "2026-01-26", "responsavel": "A223143"}, {"numero": "110341656", "area": "ENERGIA", "descricao": "Pintura nos transformadores da SE-10C01", "emissao": "2026-06-29", "responsavel": "A223143"}, {"numero": "109991111", "area": "ESTAÇÃO EFLUENTES", "descricao": "REALIZAR PINTURA DO VASO DE AR INSTRUMEN", "emissao": "2026-01-14", "responsavel": "A223143"}, {"numero": "110012524", "area": "GEMAN BRANCA", "descricao": "FAZER PINTURA NA ESTRUTURA DA PLATAFORMA", "emissao": "2026-01-23", "responsavel": "A223143"}, {"numero": "110012525", "area": "GEMAN BRANCA", "descricao": "FAZER PINTURA NO TANQUE DE FILTRADO", "emissao": "2026-01-23", "responsavel": "A223143"}, {"numero": "110012607", "area": "GEMAN BRANCA", "descricao": "FAZER PINTURA NA ESTRUTURA DA PLATAFORMA", "emissao": "2026-01-23", "responsavel": "A223143"}, {"numero": "110012609", "area": "GEMAN BRANCA", "descricao": "FAZER PINTURA NO TANQUE DE FILTRADO   DA", "emissao": "2026-01-23", "responsavel": "A223143"}, {"numero": "110012611", "area": "GEMAN BRANCA", "descricao": "FAZER PINTURA NO TANQUE DE FILTRADO   DA", "emissao": "2026-01-23", "responsavel": "RODRIGO"}, {"numero": "110012612", "area": "GEMAN BRANCA", "descricao": "FAZER PINTURA NO TANQUE DE FILTRADO   DA", "emissao": "2026-01-23", "responsavel": "A223143"}, {"numero": "110018577", "area": "GEMAN BRANCA", "descricao": "Realizar pintura anti-corrosiva", "emissao": "2026-01-26", "responsavel": "A223143"}, {"numero": "110012618", "area": "UTILIDADES MANUT.", "descricao": "Insp. Estr. - Base", "emissao": "2026-01-23", "responsavel": "A223143"}, {"numero": "110018542", "area": "GEMAN BRANCA", "descricao": "Realizar pintura anti-corrosiva", "emissao": "2026-01-26", "responsavel": "A223143"}, {"numero": "110018574", "area": "GEMAN BRANCA", "descricao": "Realizar pintura anti-corrosiva", "emissao": "2026-01-26", "responsavel": "A223143"}, {"numero": "110018579", "area": "GEMAN BRANCA", "descricao": "PINTURA DE TAG E CATEGORIA", "emissao": "2026-01-26", "responsavel": "A223143"}, {"numero": "110018585", "area": "GEMAN BRANCA", "descricao": "PINTURA DE TAG E CATEGORIA", "emissao": "2026-01-26", "responsavel": ""}, {"numero": "110032839", "area": "GEMAN BRANCA", "descricao": "Pinta plataforma,escada,plataforma,corre", "emissao": "2026-02-02", "responsavel": "A223591"}, {"numero": "110018583", "area": "GEMAN BRANCA", "descricao": "PINTURA DE TAG E CATEGORIA", "emissao": "2026-01-26", "responsavel": "A132992"}, {"numero": "110076360", "area": "GEMAN BRANCA", "descricao": "PINTURA DA TORRE DE RESFRIAMENTO", "emissao": "2026-02-19", "responsavel": ""}, {"numero": "110018607", "area": "GEMAN BRANCA", "descricao": "PINTURA DE TAG E CATEGORIA", "emissao": "2026-01-26", "responsavel": "A128750"}, {"numero": "110032771", "area": "GEMAN VERMELHA", "descricao": "PINTURA NO ARMARIO DE CAIXA DE EBTV", "emissao": "2026-02-02", "responsavel": "A128750"}, {"numero": "110032810", "area": "FILTRO PRENSA", "descricao": "PINTURA DO PREDIO STAFF MAN. TRADICIONAL", "emissao": "2026-02-02", "responsavel": "A223143"}, {"numero": "110032824", "area": "GEPOR MANUT.", "descricao": "PINTURA DE MARCAÇÃO/IDENTIF DE CAVALETES", "emissao": "2026-02-02", "responsavel": "A223143"}, {"numero": "110032829", "area": "COMERCIAL", "descricao": "REALIZAR PINTURA DO VASO - T-49D-01A", "emissao": "2026-02-02", "responsavel": ""}, {"numero": "110076361", "area": "GEMAN BRANCA", "descricao": "PINTURA DA TORRE DE RESFRIAMENTO", "emissao": "2026-02-19", "responsavel": ""}, {"numero": "110032842", "area": "GEMAN BRANCA", "descricao": "Pinta plataforma,escada,corremão", "emissao": "2026-02-02", "responsavel": "ARGEL"}, {"numero": "110032843", "area": "GEMAN BRANCA", "descricao": "Pinta plataforma,escada,corremão", "emissao": "2026-02-02", "responsavel": ""}, {"numero": "110032846", "area": "COMERCIAL", "descricao": "PINTURA DA CABINE DO SOPRADOR", "emissao": "2026-02-02", "responsavel": ""}, {"numero": "110032854", "area": "GESTÃO DE CONTRATOS", "descricao": "REALIZAR PINTURA/PLOTAGEM", "emissao": "2026-02-02", "responsavel": ""}, {"numero": "110032855", "area": "GEHSE", "descricao": "REVITALIZAR ESTRUTURA E FAIXADA PORTARIA", "emissao": "2026-02-02", "responsavel": ""}, {"numero": "110032859", "area": "GEPOR MANUT.", "descricao": "PINTURA DAS PROTEÇÕES DA BOMBA", "emissao": "2026-02-02", "responsavel": ""}, {"numero": "110032860", "area": "GEPOR MANUT.", "descricao": "PINTURA ESCADA DE ACESSO E GUARDA-CORPO", "emissao": "2026-02-02", "responsavel": ""}, {"numero": "110032862", "area": "GEPOR MANUT.", "descricao": "PINTURA DAS PROTEÇÕES DA BOMBA", "emissao": "2026-02-02", "responsavel": ""}, {"numero": "110032864", "area": "GEPOR MANUT.", "descricao": "PINTURA ESCADA DE ACESSO E GUARDA-CORPO", "emissao": "2026-02-02", "responsavel": ""}, {"numero": "110076363", "area": "GEMAN BRANCA", "descricao": "PINTURA DA TORRE DE RESFRIAMENTO", "emissao": "2026-02-19", "responsavel": ""}, {"numero": "109930877", "area": "GEMAN VERMELHA", "descricao": "Pintura Int. e Ext. Oficina eletrica 58C", "emissao": "2025-12-15", "responsavel": ""}, {"numero": "110242082", "area": "GEMAN VERMELHA", "descricao": "CORRIGIR PINTURA DAS LINHAS DE SPRAY", "emissao": "2026-05-11", "responsavel": ""}, {"numero": "110146350", "area": "ESTAÇÃO EFLUENTES", "descricao": "Vaso NR-13 - PINTURA", "emissao": "2026-03-25", "responsavel": "A809110"}, {"numero": "110172088", "area": "GEHSE", "descricao": "Pintura para sinalizar a base da central", "emissao": "2026-04-08", "responsavel": "ARGEL"}, {"numero": "110172090", "area": "PLANEJ PRED E OFICINAS", "descricao": "PINTURA DA ÁREA DOS TORNOS OFC", "emissao": "2026-04-08", "responsavel": "A133046"}, {"numero": "110172092", "area": "GEMAN VERMELHA", "descricao": "PINTURA PISO SALÃO OFICINA MECANICA 28A", "emissao": "2026-04-08", "responsavel": "ELIAS REZEND"}, {"numero": "110236123", "area": "GEMAN VERMELHA", "descricao": "TRATAMENTO E PINTURA GUARDA CORPO", "emissao": "2026-05-08", "responsavel": ""}, {"numero": "110264306", "area": "ENERGIA", "descricao": "SE-34E-1 - PINTAR PIPE RACK DE CABOS", "emissao": "2026-05-22", "responsavel": ""}, {"numero": "110264331", "area": "GEPOR MANUT.", "descricao": "PINTURA PAINEL DE CAIXAS EBTV", "emissao": "2026-05-22", "responsavel": ""}, {"numero": "110270202", "area": "GEMAN BRANCA", "descricao": "PINTURA DE TAG NA BV DO TANQUE", "emissao": "2026-05-25", "responsavel": "A223591"}, {"numero": "110270255", "area": "GEMAN BRANCA", "descricao": "pintar plataforma para acesso ao piso", "emissao": "2026-05-25", "responsavel": "A223591"}, {"numero": "110287404", "area": "PRECIPITAÇÃO", "descricao": "T-06A-06X serviço de pintura", "emissao": "2026-06-01", "responsavel": "A223591"}, {"numero": "110287405", "area": "GEMAN BRANCA", "descricao": "T-07B-18B serviço de pintura", "emissao": "2026-06-01", "responsavel": ""}, {"numero": "110301710", "area": "ESTAÇÃO EFLUENTES", "descricao": "PV-PINTURA DA FAIXA DE SEGURANÇA", "emissao": "2026-06-08", "responsavel": "A129034"}, {"numero": "110301752", "area": "GESTÃO DE CONTRATOS", "descricao": "REALIZAR PINTURA RESTAURANTE PORTO", "emissao": "2026-06-08", "responsavel": "A223143"}, {"numero": "110301717", "area": "GEHSE", "descricao": "REALIZAR PINTURA", "emissao": "2026-06-08", "responsavel": ""}, {"numero": "110301719", "area": "GEMAN BRANCA", "descricao": "PINTURA DA PLATAFORMA P-09C-03A", "emissao": "2026-06-08", "responsavel": ""}, {"numero": "110301748", "area": "ESTAÇÃO EFLUENTES", "descricao": "Pintura da casa de Bomba 83C", "emissao": "2026-06-08", "responsavel": "ELIAS REZEND"}, {"numero": "110309884", "area": "GESTÃO DE CONTRATOS", "descricao": "REVITALIZAÇÃO PINTURA PRÉDIO ADM ENG 14", "emissao": "2026-06-12", "responsavel": ""}, {"numero": "110385270", "area": "FILTRO PRENSA", "descricao": "Pintura de piso do predio da Manutenção", "emissao": "2026-07-21", "responsavel": "707675"}, {"numero": "110385271", "area": "PLANEJ PRED E OFICINAS", "descricao": "Pintura da sala da Eracliene", "emissao": "2026-07-21", "responsavel": "LUAN FIGUEIR"}, {"numero": "110385273", "area": "FILTRO PRENSA", "descricao": "PINTURA EM PISO NA SALA DE TREINAMENTO", "emissao": "2026-07-21", "responsavel": ""}, {"numero": "110385274", "area": "GESTÃO DE CONTRATOS", "descricao": "PINTURA SALAS SUPORTE DIRETORIA", "emissao": "2026-07-21", "responsavel": "LUAN FIGUEIR"}, {"numero": "110385276", "area": "GEMAN BRANCA", "descricao": "PINTURA DA ESCADA MIRANTE", "emissao": "2026-07-21", "responsavel": "LORENA"}, {"numero": "110390420", "area": "DESAGUAMENTO MANUT.", "descricao": "pintura do predio da EDB e estacionamen", "emissao": "2026-07-24", "responsavel": "ERASMO"}, {"numero": "110390421", "area": "GESTÃO DE CONTRATOS", "descricao": "Pintura Pipe Reck", "emissao": "2026-07-24", "responsavel": "FRANCISCO"}, {"numero": "110390422", "area": "GEMAN BRANCA", "descricao": "REALIZAR PINTURA ANTICORROSIVA NR13", "emissao": "2026-07-24", "responsavel": ""}, {"numero": "110396339", "area": "GESTÃO DE CONTRATOS", "descricao": "RLZ. PINT.NO VÃO SUPERIOR  SALA EXT.", "emissao": "2026-07-27", "responsavel": ""}, {"numero": "110396341", "area": "PLANEJ PRED E OFICINAS", "descricao": "Pintura do Prédio da Oficna Eletrica", "emissao": "2026-07-27", "responsavel": "A826446"}, {"numero": "110396342", "area": "GESTÃO DE CONTRATOS", "descricao": "PINTURA ESCRITÓRIO AUTOMAÇÃO", "emissao": "2026-07-27", "responsavel": ""}, {"numero": "110396345", "area": "PLANEJ PRED E OFICINAS", "descricao": "REVITALIZAÇÃO DA CENTRAL DE RESÍDUOS", "emissao": "2026-07-27", "responsavel": ""}, {"numero": "110396346", "area": "GEMAN VERMELHA", "descricao": "Pintura pra ER-04B-01", "emissao": "2026-07-27", "responsavel": "SALATIEL"}, {"numero": "110396427", "area": "UTILIDADES MANUT.", "descricao": "PINTURA PARA O ABRIGO DAS ER-57A-15/16", "emissao": "2026-07-27", "responsavel": "LUAN FIGUEIR"}, {"numero": "110396428", "area": "GEMAN VERMELHA", "descricao": "Pintura para proteção da ER-02B-06", "emissao": "2026-07-27", "responsavel": "A127974"}, {"numero": "110396429", "area": "UTILIDADES MANUT.", "descricao": "TRATAMENTO E PINTURA DA CALDEIRA DZ", "emissao": "2026-07-27", "responsavel": "FLÁVIO HERMA"}, {"numero": "110396430", "area": "ESTAÇÃO EFLUENTES", "descricao": "REALIZAR PINTURA DA ESTRUTURA METÁLICA", "emissao": "2026-07-27", "responsavel": ""}, {"numero": "110227621", "area": "GEVAP OPER.", "descricao": "PINTURA DO PISO", "emissao": "2026-05-04", "responsavel": "A705638"}, {"numero": "110400396", "area": "FILTRO PRENSA", "descricao": "solicito pintura na sala do kanban", "emissao": "2026-07-29", "responsavel": "A705638"}, {"numero": "110400397", "area": "GEMAN BRANCA", "descricao": "PINTURA BOMBA VACUO CL-4002/4", "emissao": "2026-07-29", "responsavel": "A705638"}, {"numero": "110282667", "area": "GEMAN BRANCA", "descricao": "PINTURA DE TAG NO COSTADO", "emissao": "2026-05-30", "responsavel": ""}, {"numero": "110172093", "area": "ESTAÇÃO EFLUENTES", "descricao": "Vaso NR-13 - PINTURA", "emissao": "2026-04-08", "responsavel": ""}, {"numero": "110329136", "area": "GEPOR MANUT.", "descricao": "REVITALIZA PINTURA CONTRA-PESO C-020-08A", "emissao": "2026-06-22", "responsavel": ""}, {"numero": "110329138", "area": "GEPOR MANUT.", "descricao": "REVITALIZA PINTURA CONTRA-PESO C-020-08B", "emissao": "2026-06-22", "responsavel": "MESSIAS"}, {"numero": "110329141", "area": "GEMAN BRANCA", "descricao": "Pintura da estrutura e corremão da plata", "emissao": "2026-06-22", "responsavel": "A705638"}, {"numero": "110329142", "area": "GEMAN BRANCA", "descricao": "Pintura da estrutura e corremão da plata", "emissao": "2026-06-22", "responsavel": ""}, {"numero": "110329143", "area": "GESTÃO DE CONTRATOS", "descricao": "Reparo e Pintura", "emissao": "2026-06-22", "responsavel": "CIVAL MARCEL"}, {"numero": "110329209", "area": "GESTÃO DE CONTRATOS", "descricao": "#I.E.- TRAT. PINTUR PIPE RACK E-19", "emissao": "2026-06-22", "responsavel": ""}, {"numero": "110396431", "area": "UTILIDADES MANUT.", "descricao": "Pintura da sala elétrica precipitador", "emissao": "2026-07-27", "responsavel": "A705638"}, {"numero": "110227625", "area": "GEMAN BRANCA", "descricao": "Pintura no piso da sala de materiais", "emissao": "2026-05-04", "responsavel": "EVARISTO"}, {"numero": "110155797", "area": "ESTAÇÃO EFLUENTES", "descricao": "Pintura Externa Torres Resfriamento 58B2", "emissao": "2026-03-30", "responsavel": "EVARISTO"}, {"numero": "110282668", "area": "GEMAN BRANCA", "descricao": "númerar cavalete triplo", "emissao": "2026-05-30", "responsavel": "A705638"}, {"numero": "110341657", "area": "GEMAN BRANCA", "descricao": "T-07A-02B serviço de pintura", "emissao": "2026-06-29", "responsavel": "PASTANA"}];
+const LOGO_SRC = 'data:image/png;base64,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';
+const INITIAL_NOTAS = [];
+const INITIAL_ORDENS = [];
 const TABS = [
   {id:'dashboard', label:'Dashboard'},
+  {id:'notas', label:'Notas'},
   {id:'ordens', label:'Ordens'},
   {id:'visitas', label:'Visitas'},
-  {id:'notas', label:'Notas'},
   {id:'semana', label:'Resumo da Semana'},
 ];
 
@@ -327,12 +327,10 @@ const FIELDS = {
     {key:'area', label:'Área', type:'text', required:true},
     {key:'descricao', label:'Descrição', type:'text', full:true, required:true},
     {key:'emissao', label:'Data de Emissão', type:'date', required:true},
-    {key:'responsavel', label:'Responsável', type:'text'},
   ],
   visitas: [
     {key:'local', label:'Local / Unidade', type:'text', required:true},
     {key:'data', label:'Data da Visita', type:'date', required:true},
-    {key:'responsavel', label:'Responsável', type:'text'},
     {key:'status', label:'Status', type:'select', options:['Agendada','Realizada','Cancelada'], required:true},
     {key:'obs', label:'Observações', type:'textarea', full:true},
   ],
@@ -354,18 +352,10 @@ function normalizeNotaStatus(s){
   return 'Pendente';
 }
 const SITUACAO_VISITA_OPTIONS = ['NÃO INICIADO','VISITADO','NÃO VISITADO','EM ELABORAÇÃO','ELABORADO','PENDENTE ELABORAÇÃO','FALTA DE INFORMAÇÃO NA NOTA','PROGRAMADO','CONCLUÍDO','CANCELADO'];
-const TEAM_MEMBERS = ['RÔMULO','LUCAS','JOÃO','JOSÉ','RICHARD'];
 function situacaoVisitaCode(s){
   if(s==='VISITADO' || s==='CONCLUÍDO' || s==='ELABORADO') return 'ok';
   if(s==='CANCELADO') return 'bad';
   return 'warn';
-}
-function teamSelect(n, field){
-  const current = n[field] || '';
-  return `<select class="status-select" onchange="updateNotaField('${n.id}','${field}',this.value)">
-    <option value="" ${!current?'selected':''}>Selecionar…</option>
-    ${TEAM_MEMBERS.map(m=>`<option value="${m}" ${current===m?'selected':''}>${m}</option>`).join('')}
-  </select>`;
 }
 function esc(v){ return (v==null?'':String(v)).replace(/"/g,'&quot;'); }
 function editText(n, field, opts){
@@ -407,25 +397,25 @@ function withTimeout(promise, ms){
 async function storageGet(key, shared){
   if(db){
     try{
-      const doc = await withTimeout(db.collection('painel-obra-data').doc(key).get(), 8000);
+      const doc = await withTimeout(db.collection('painel-obra-data').doc('omega-'+key).get(), 8000);
       if(!doc.exists) return null;
       return {key, value: doc.data().value, shared: !!shared};
     }catch(e){ console.error('storageGet (Firestore) falhou', e); }
   }
   try{
-    const raw = localStorage.getItem((shared?'shared:':'local:')+key);
+    const raw = localStorage.getItem((shared?'omega-shared:':'omega-local:')+key);
     return raw!==null ? {key, value: raw, shared: !!shared} : null;
   }catch(e){ return null; }
 }
 async function storageSet(key, value, shared){
   if(db){
     try{
-      await withTimeout(db.collection('painel-obra-data').doc(key).set({value, updatedAt: Date.now()}), 8000);
+      await withTimeout(db.collection('painel-obra-data').doc('omega-'+key).set({value, updatedAt: Date.now()}), 8000);
       return {key, value, shared: !!shared};
     }catch(e){ console.error('storageSet (Firestore) falhou', e); }
   }
   try{
-    localStorage.setItem((shared?'shared:':'local:')+key, value);
+    localStorage.setItem((shared?'omega-shared:':'omega-local:')+key, value);
     return {key, value, shared: !!shared};
   }catch(e){ return null; }
 }
@@ -558,7 +548,7 @@ async function loadUsers(){
     usersList = r ? JSON.parse(r.value) : [];
   }catch(e){ usersList = []; }
   if(usersList.length===0){
-    usersList = [{ id: uid(), username: 'admin', password: 'reframax2026', role: 'admin', criadoEm: Date.now() }];
+    usersList = [{ id: uid(), username: 'admin', password: 'admin', role: 'admin', criadoEm: Date.now() }];
     await saveUsers();
   }
 }
@@ -673,6 +663,51 @@ async function loadAll(){
     }catch(e){ state[t.id] = []; }
   }
   await seedInitialData();
+  await syncFromPlanilha();
+}
+
+
+// Sincroniza com data.json (gerado no GitHub a partir da planilha)
+const NOTA_SHEET_FIELDS = ['area','texto','dataSolicitacao','solicitante','telefone','centroCusto','tag'];
+async function syncFromPlanilha(){
+  let data;
+  try{
+    const r = await withTimeout(fetch('data.json?t='+Date.now(), {cache:'no-store'}), 8000);
+    if(!r.ok) return;
+    data = await r.json();
+  }catch(e){ return; }
+  if(!data || !Array.isArray(data.notas) || !Array.isArray(data.ordens)) return;
+  if(data.notas.length===0 && data.ordens.length===0) return;
+  let meta = null;
+  try{ const m = await storageGet('painel:syncmeta'); meta = m ? m.value : null; }catch(e){}
+  if(meta === data.geradoEm) return;
+
+  // Notas: planilha manda nos dados dela; situação, status, observação e foto ficam como estão no painel
+  const nNum = new Set(data.notas.map(n=>n.numero));
+  data.notas.forEach(inc=>{
+    const idx = state.notas.findIndex(x=>x.numero===inc.numero);
+    if(idx>=0){
+      const cur = state.notas[idx];
+      NOTA_SHEET_FIELDS.forEach(k=>{ if(inc[k]!==undefined) cur[k]=inc[k]; });
+      if(inc.dataVisita) cur.dataVisita = inc.dataVisita;
+    } else {
+      state.notas.push({ id: uid(), criadoEm: Date.now(), foto:'', status:'Pendente', ...inc });
+    }
+  });
+  state.notas = state.notas.filter(n=> nNum.has(n.numero) || n.foto);
+
+  // Ordens: espelho da planilha (só ordens em aberto)
+  const oNum = new Set(data.ordens.map(o=>o.numero));
+  data.ordens.forEach(inc=>{
+    const idx = state.ordens.findIndex(x=>x.numero===inc.numero);
+    if(idx>=0) state.ordens[idx] = { ...state.ordens[idx], ...inc };
+    else state.ordens.push({ id: uid(), criadoEm: Date.now(), ...inc });
+  });
+  state.ordens = state.ordens.filter(o=> oNum.has(o.numero));
+
+  await saveTab('notas');
+  await saveTab('ordens');
+  try{ await storageSet('painel:syncmeta', data.geradoEm); }catch(e){}
 }
 
 async function seedInitialData(){
@@ -750,19 +785,19 @@ function renderOrdensTable(){
     return `<div class="empty"><b>Nenhuma ordem cadastrada</b>Registre uma ordem para começar a acompanhar o prazo de 42 dias.</div>`;
   }
   const areaOptions = uniqueValues(state.ordens,'area');
-  const respOptions = uniqueValues(state.ordens,'responsavel');
   const prazoOptions = ['No Prazo','Vencendo','Vencido'];
+  const statusOptions = uniqueValues(state.ordens,'statusPlanilha');
   const matchers = {
     area: (o,vals)=> vals.includes(o.area),
-    responsavel: (o,vals)=> vals.includes(o.responsavel),
+    statusPlanilha: (o,vals)=> vals.includes(o.statusPlanilha),
     prazo: (o,vals)=> vals.includes(({ok:'No Prazo',warn:'Vencendo',bad:'Vencido'})[ordemStatus(o.emissao).code]),
   };
   const filterBar = `<div class="search-bar">
-    <input type="text" id="ordensSearchInput" class="search-input" placeholder="Buscar ordem por número, área, descrição, responsável..." value="${searchQuery.ordens||''}" oninput="setSearch('ordens', this.value)"/>
+    <input type="text" id="ordensSearchInput" class="search-input" placeholder="Buscar ordem por número, área, descrição..." value="${searchQuery.ordens||''}" oninput="setSearch('ordens', this.value)"/>
   </div>
   <div class="filter-bar" id="filterBarOrdens">
     ${filterSelect('ordens','area','Área',areaOptions)}
-    ${filterSelect('ordens','responsavel','Responsável',respOptions)}
+    ${filterSelect('ordens','statusPlanilha','Status',statusOptions)}
     ${filterSelect('ordens','prazo','Prazo',prazoOptions)}
     <button class="btn ghost small" onclick="clearFilters('ordens')">Limpar filtros</button>
   </div>`;
@@ -770,13 +805,13 @@ function renderOrdensTable(){
   rows = applyFilters('ordens', rows, matchers);
   const qOrdens = normSearch(searchQuery.ordens);
   if(qOrdens){
-    rows = rows.filter(o=> normSearch([o.numero,o.area,o.descricao,o.responsavel].join(' ')).includes(qOrdens));
+    rows = rows.filter(o=> normSearch([o.numero,o.nota,o.area,o.descricao,o.centroCusto,o.tag].join(' ')).includes(qOrdens));
   }
   if(rows.length===0){
-    return filterBar + `<div class="empty"><b>Nenhuma ordem encontrada</b>Ajuste a busca ou os filtros acima.</div>`;
+    return renderOrdemAlerts() + filterBar + `<div class="empty"><b>Nenhuma ordem encontrada</b>Ajuste a busca ou os filtros acima.</div>`;
   }
-  return filterBar + `<div class="table-scroll"><table><thead><tr>
-      <th>Nº</th><th>Área</th><th>Descrição</th><th>Emissão</th><th>Responsável</th><th>Prazo</th><th></th>
+  return renderOrdemAlerts() + filterBar + `<div class="table-scroll"><table><thead><tr>
+      <th>Nº</th><th>Área</th><th>Descrição</th><th>Emissão</th><th>Status</th><th>Prazo</th><th></th>
     </tr></thead><tbody>
     ${rows.map(o=>{
       const s = ordemStatus(o.emissao);
@@ -786,7 +821,7 @@ function renderOrdensTable(){
         <td>${o.area||'—'}</td>
         <td>${o.descricao}</td>
         <td class="mono">${o.emissao}</td>
-        <td>${o.responsavel||'—'}</td>
+        <td>${o.statusPlanilha||'—'}</td>
         <td><span class="status-tag ${s.code}">${s.label}</span><div class="mono" style="margin-top:4px;">${diasTxt}</div></td>
         <td><div class="row-actions"><button class="btn small danger-ghost" onclick="removeItem('ordens','${o.id}')">Excluir</button></div></td>
       </tr>`;
@@ -818,11 +853,76 @@ function notasVencendoSemana(){
   }).sort((a,b)=> notaDeadline(a.dataSolicitacao) - notaDeadline(b.dataSolicitacao));
 }
 
+function notasVencidas(){
+  const {segunda} = getWeekRange();
+  return state.notas.filter(n=>{
+    const dl = notaDeadline(n.dataSolicitacao);
+    return dl && dl<segunda;
+  }).sort((a,b)=> notaDeadline(a.dataSolicitacao) - notaDeadline(b.dataSolicitacao));
+}
+
 function notasAVencer7Dias(){
   return state.notas.filter(n=>{
     const v = notaVencimento(n.dataSolicitacao);
     return v.restante>=0 && v.restante<=7;
   }).sort((a,b)=> notaVencimento(a.dataSolicitacao).restante - notaVencimento(b.dataSolicitacao).restante);
+}
+
+function ordemDeadline(emissao){
+  if(!emissao) return null;
+  const d = new Date(emissao + 'T00:00:00'); d.setDate(d.getDate()+42); return d;
+}
+function ordensVencendoSemana(){
+  const {segunda, domingo} = getWeekRange();
+  return state.ordens.filter(o=>{
+    const dl = ordemDeadline(o.emissao);
+    return dl && dl>=segunda && dl<=domingo;
+  }).sort((a,b)=> ordemDeadline(a.emissao) - ordemDeadline(b.emissao));
+}
+function ordensAVencer7Dias(){
+  return state.ordens.filter(o=>{
+    const v = ordemStatus(o.emissao);
+    return v.restante>=0 && v.restante<=20;
+  }).sort((a,b)=> ordemStatus(a.emissao).restante - ordemStatus(b.emissao).restante);
+}
+function renderOrdemAlertList(list, emptyMsg){
+  if(list.length===0){
+    return `<div class="empty" style="padding:18px 10px;"><b style="font-size:15px;">${emptyMsg}</b></div>`;
+  }
+  return `<div class="table-scroll"><table><thead><tr>
+      <th>Nº Ordem</th><th>Área</th><th>Descrição</th><th>Emissão</th><th>Prazo</th>
+    </tr></thead><tbody>
+    ${list.map(o=>{
+      const v = ordemStatus(o.emissao);
+      const dl = ordemDeadline(o.emissao);
+      const dlStr = dl ? dl.toISOString().slice(0,10) : '—';
+      const diasTxt = v.restante>=0 ? `${v.restante}d restantes` : `${Math.abs(v.restante)}d em atraso`;
+      return `<tr>
+        <td class="mono">${o.numero}</td>
+        <td>${o.area||'—'}</td>
+        <td>${o.descricao}</td>
+        <td class="mono">${o.emissao}</td>
+        <td><span class="status-tag ${v.code}">${v.label}</span><div class="mono" style="margin-top:4px;">${dlStr} · ${diasTxt}</div></td>
+      </tr>`;
+    }).join('')}
+    </tbody></table></div>`;
+}
+function ordensVencidas(){
+  const {segunda} = getWeekRange();
+  return state.ordens.filter(o=>{
+    const dl = ordemDeadline(o.emissao);
+    return dl && dl<segunda;
+  }).sort((a,b)=> ordemDeadline(a.emissao) - ordemDeadline(b.emissao));
+}
+function renderOrdemAlerts(){
+  return `<div class="dash-section">
+      <h3>Ordens vencidas</h3>
+      ${renderOrdemAlertList(ordensVencidas(), 'Nenhuma ordem vencida.')}
+    </div>
+    <div class="dash-section">
+      <h3>Ordens vencendo nesta semana</h3>
+      ${renderOrdemAlertList(ordensVencendoSemana(), 'Nenhuma ordem com vencimento nesta semana.')}
+    </div>`;
 }
 
 function notasDaSemanaPorSituacao(situacoes){
@@ -840,7 +940,7 @@ function renderResumoSemanaList(list, emptyMsg){
     return `<div class="empty" style="padding:18px 10px;"><b style="font-size:15px;">${emptyMsg}</b></div>`;
   }
   return `<div class="table-scroll"><table><thead><tr>
-      <th>Nº Nota</th><th>Área</th><th>Descrição</th><th>Responsável Atual</th><th>Situação da Visita</th><th>Atualizado em</th>
+      <th>Nº Nota</th><th>Área</th><th>Descrição</th><th>Situação da Visita</th><th>Atualizado em</th>
     </tr></thead><tbody>
     ${list.map(n=>{
       const dt = n.atualizadoEm ? new Date(n.atualizadoEm).toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'}) : '—';
@@ -849,7 +949,6 @@ function renderResumoSemanaList(list, emptyMsg){
         <td class="mono">${n.numero}</td>
         <td>${n.area}</td>
         <td>${n.texto}</td>
-        <td>${n.responsavelAtual||'—'}</td>
         <td><span class="status-tag ${code}">${n.situacaoVisita}</span></td>
         <td class="mono">${dt}</td>
       </tr>`;
@@ -886,7 +985,7 @@ function renderNotaAlertList(list, emptyMsg){
     return `<div class="empty" style="padding:18px 10px;"><b style="font-size:15px;">${emptyMsg}</b></div>`;
   }
   return `<div class="table-scroll"><table><thead><tr>
-      <th>Nº Nota</th><th>Área</th><th>Descrição</th><th>Responsável</th><th>Prazo</th><th>Situação da Visita</th><th>Primeiro Responsável</th><th>Responsável Atual</th>
+      <th>Nº Nota</th><th>Área</th><th>Descrição</th><th>Prazo</th><th>Situação da Visita</th>
     </tr></thead><tbody>
     ${list.map(n=>{
       const v = notaVencimento(n.dataSolicitacao);
@@ -898,48 +997,51 @@ function renderNotaAlertList(list, emptyMsg){
         <td class="mono">${n.numero}</td>
         <td>${n.area}</td>
         <td>${n.texto}</td>
-        <td>${n.responsavel||'—'}</td>
         <td><span class="status-tag ${v.code}">${v.label}</span><div class="mono" style="margin-top:4px;">${dlStr} · ${diasTxt}</div></td>
         <td>
           <select class="status-select ${situacaoCode}" onchange="updateNotaField('${n.id}','situacaoVisita',this.value)">
             ${SITUACAO_VISITA_OPTIONS.map(o=>`<option value="${o}" ${(n.situacaoVisita||'NÃO INICIADO')===o?'selected':''}>${o}</option>`).join('')}
           </select>
         </td>
-        <td>${teamSelect(n,'primeiroResponsavel')}</td>
-        <td>${teamSelect(n,'responsavelAtual')}</td>
       </tr>`;
     }).join('')}
     </tbody></table></div>`;
 }
 
+function renderNotaAlerts(){
+  return `<div class="dash-section">
+      <h3>Notas vencidas</h3>
+      ${renderNotaAlertList(notasVencidas(), 'Nenhuma nota vencida.')}
+    </div>
+    <div class="dash-section">
+      <h3>Notas vencendo nesta semana</h3>
+      ${renderNotaAlertList(notasVencendoSemana(), 'Nenhuma nota com vencimento nesta semana.')}
+    </div>`;
+}
 function renderVisitasTable(){
   const semana = notasVencendoSemana();
-  const seteDias = notasAVencer7Dias();
   const alerts = `
+    <div class="dash-section">
+      <h3>Notas vencidas</h3>
+      ${renderNotaAlertList(notasVencidas(), 'Nenhuma nota vencida.')}
+    </div>
     <div class="dash-section">
       <h3>Notas vencendo nesta semana</h3>
       ${renderNotaAlertList(semana, 'Nenhuma nota com vencimento nesta semana.')}
-    </div>
-    <div class="dash-section">
-      <h3>Notas a vencer em até 7 dias</h3>
-      ${renderNotaAlertList(seteDias, 'Nenhuma nota vencendo nos próximos 7 dias.')}
     </div>
     <div class="dash-section"><h3>Visitas registradas</h3></div>`;
 
   if(state.visitas.length===0){
     return alerts + `<div class="empty"><b>Nenhuma visita agendada</b>Registre uma visita para acompanhar aqui.</div>`;
   }
-  const respOptions = uniqueValues(state.visitas,'responsavel');
   const statusOptions = ['Agendada','Realizada','Cancelada'];
   const matchers = {
-    responsavel: (v,vals)=> vals.includes(v.responsavel),
     status: (v,vals)=> vals.includes(v.status),
   };
   const filterBar = `<div class="search-bar">
-    <input type="text" id="visitasSearchInput" class="search-input" placeholder="Buscar visita por local, responsável, observação..." value="${searchQuery.visitas||''}" oninput="setSearch('visitas', this.value)"/>
+    <input type="text" id="visitasSearchInput" class="search-input" placeholder="Buscar visita por local, observação..." value="${searchQuery.visitas||''}" oninput="setSearch('visitas', this.value)"/>
   </div>
   <div class="filter-bar">
-    ${filterSelect('visitas','responsavel','Responsável',respOptions)}
     ${filterSelect('visitas','status','Status',statusOptions)}
     <button class="btn ghost small" onclick="clearFilters('visitas')">Limpar filtros</button>
   </div>`;
@@ -947,19 +1049,18 @@ function renderVisitasTable(){
   rows = applyFilters('visitas', rows, matchers);
   const qVisitas = normSearch(searchQuery.visitas);
   if(qVisitas){
-    rows = rows.filter(v=> normSearch([v.local,v.responsavel,v.obs].join(' ')).includes(qVisitas));
+    rows = rows.filter(v=> normSearch([v.local,v.obs].join(' ')).includes(qVisitas));
   }
   const statusCode = s => s==='Realizada'?'ok':s==='Cancelada'?'bad':'warn';
   if(rows.length===0){
     return alerts + filterBar + `<div class="empty"><b>Nenhuma visita encontrada</b>Ajuste a busca ou os filtros acima.</div>`;
   }
   return alerts + filterBar + `<div class="table-scroll"><table><thead><tr>
-      <th>Local</th><th>Data</th><th>Responsável</th><th>Status</th><th>Obs.</th><th></th>
+      <th>Local</th><th>Data</th><th>Status</th><th>Obs.</th><th></th>
     </tr></thead><tbody>
     ${rows.map(v=>`<tr>
         <td>${v.local}</td>
         <td class="mono">${v.data}</td>
-        <td>${v.responsavel||'—'}</td>
         <td><span class="status-tag ${statusCode(v.status)}">${v.status}</span></td>
         <td>${v.obs||'—'}</td>
         <td><div class="row-actions"><button class="btn small danger-ghost" onclick="removeItem('visitas','${v.id}')">Excluir</button></div></td>
@@ -976,8 +1077,6 @@ function renderNotasFilterBar(){
   <div class="filter-bar">
     ${filterSelect('notas','area','Área',areas)}
     ${filterSelect('notas','situacaoVisita','Situação da Visita',SITUACAO_VISITA_OPTIONS)}
-    ${filterSelect('notas','primeiroResponsavel','Primeiro Responsável',TEAM_MEMBERS)}
-    ${filterSelect('notas','responsavelAtual','Responsável Atual',TEAM_MEMBERS)}
     ${filterSelect('notas','vencimento','Vencimento',vencOptions)}
     ${filterSelect('notas','status','Status',NOTA_STATUS_OPTIONS)}
     <button class="btn ghost small" onclick="clearFilters('notas')">Limpar filtros</button>
@@ -992,8 +1091,6 @@ function renderNotasTable(){
   const matchers = {
     area: (n,vals)=> vals.includes(n.area),
     situacaoVisita: (n,vals)=> vals.includes(n.situacaoVisita||'NÃO INICIADO'),
-    primeiroResponsavel: (n,vals)=> vals.includes(n.primeiroResponsavel),
-    responsavelAtual: (n,vals)=> vals.includes(n.responsavelAtual),
     vencimento: (n,vals)=> vals.includes(vencLabel[notaVencimento(n.dataSolicitacao).code]),
     status: (n,vals)=> vals.includes(normalizeNotaStatus(n.status)),
   };
@@ -1001,14 +1098,14 @@ function renderNotasTable(){
   rows = applyFilters('notas', rows, matchers);
   const q = normSearch(searchQuery.notas);
   if(q){
-    rows = rows.filter(n=> normSearch([n.numero,n.area,n.texto,n.solicitante,n.telefone,n.centroCusto,n.responsavel,n.primeiroResponsavel,n.responsavelAtual,n.observacao,n.motivoCancelamento].join(' ')).includes(q));
+    rows = rows.filter(n=> normSearch([n.numero,n.area,n.texto,n.solicitante,n.telefone,n.centroCusto,n.responsavel,n.observacao,n.motivoCancelamento].join(' ')).includes(q));
   }
   const filterBar = renderNotasFilterBar();
   if(rows.length===0){
-    return filterBar + `<div class="empty"><b>Nenhuma nota encontrada</b>Ajuste a busca ou os filtros acima.</div>`;
+    return renderNotaAlerts() + filterBar + `<div class="empty"><b>Nenhuma nota encontrada</b>Ajuste a busca ou os filtros acima.</div>`;
   }
-  return filterBar + `<div class="table-scroll"><table><thead><tr>
-      <th>Foto</th><th>Nº Nota</th><th>Área</th><th>Descrição</th><th>Solicitante</th><th>Telefone</th><th>Centro de Custo</th><th>Gerente</th><th>Data da Solicitação</th><th>Data da Visita</th><th>Situação da Visita</th><th>Motivo do Cancelamento</th><th>Primeiro Responsável</th><th>Responsável Atual</th><th>Vencimento</th><th>Status</th><th>Observação</th><th></th>
+  return renderNotaAlerts() + filterBar + `<div class="table-scroll"><table><thead><tr>
+      <th>Foto</th><th>Nº Nota</th><th>Área</th><th>Descrição</th><th>Solicitante</th><th>Telefone</th><th>Centro de Custo</th><th>Gerente</th><th>Data da Solicitação</th><th>Data da Visita</th><th>Situação da Visita</th><th>Motivo do Cancelamento</th><th>Vencimento</th><th>Status</th><th>Observação</th><th></th>
     </tr></thead><tbody>
     ${rows.map(n=>{
       const v = notaVencimento(n.dataSolicitacao);
@@ -1034,8 +1131,6 @@ function renderNotasTable(){
           </select>
         </td>
         <td>${(n.situacaoVisita==='CANCELADO') ? editText(n,'motivoCancelamento',{width:'150px'}) : '<span class="mono">—</span>'}</td>
-        <td>${teamSelect(n,'primeiroResponsavel')}</td>
-        <td>${teamSelect(n,'responsavelAtual')}</td>
         <td><span class="status-tag ${v.code}">${v.label}</span><div class="mono" style="margin-top:4px;">${diasTxt}</div></td>
         <td>
           <select class="status-select" onchange="updateNotaField('${n.id}','status',this.value)">
@@ -1079,8 +1174,6 @@ function printNota(id){
         <tr><td class="label">Data da Visita</td><td>${n.dataVisita||'—'}</td></tr>
         <tr><td class="label">Situação da Visita</td><td>${n.situacaoVisita||'Não Visitada'}</td></tr>
         ${n.situacaoVisita==='CANCELADO' ? `<tr><td class="label">Motivo do Cancelamento</td><td>${n.motivoCancelamento||'—'}</td></tr>` : ''}
-        <tr><td class="label">Primeiro Responsável</td><td>${n.primeiroResponsavel||'—'}</td></tr>
-        <tr><td class="label">Responsável Atual</td><td>${n.responsavelAtual||'—'}</td></tr>
         <tr><td class="label">Vencimento (16 dias)</td><td>${v.label} — ${diasTxt}</td></tr>
         <tr><td class="label">Solicitante</td><td>${n.solicitante||'—'}</td></tr>
         <tr><td class="label">Telefone</td><td>${n.telefone||'—'}</td></tr>
@@ -1135,7 +1228,7 @@ function countBy(arr, keyFn){
   return Object.entries(map).sort((a,b)=>b[1]-a[1]);
 }
 
-const CHART_COLORS = ['#1F3D80','#2A5CAE','#5B8FD6','#2F7A45','#B9860F','#B23A32','#7B5EA7','#3F9B8E','#C2680C','#6D7A8C'];
+const CHART_COLORS = ['#A0102C','#D2556A','#E08A99','#2F7A45','#B9860F','#B23A32','#7B5EA7','#3F9B8E','#C2680C','#6D7A8C'];
 
 function pieChart(segments, size, onFilter){
   size = size || 168;
@@ -1223,36 +1316,6 @@ function renderDashboard(){
   const ordensAreaSegs = ordensPorArea.map(([name,count],i)=>({label:name, count, color:CHART_COLORS[i%CHART_COLORS.length]}));
 
   return `
-    <div class="dash-block dash-block-ordens">
-      <h2 class="dash-block-title">Ordens</h2>
-      <div class="dash-grid">
-        <div class="dash-card">
-          <div class="dash-num">${totalOrdens}</div>
-          <div class="dash-label">Ordens cadastradas</div>
-        </div>
-        <div class="dash-card bad" onclick="goToFilter('ordens','prazo','Vencido')" style="cursor:pointer;">
-          <div class="dash-num">${ordensStatusCount.bad}</div>
-          <div class="dash-label">Vencidas</div>
-        </div>
-        <div class="dash-card warn" onclick="goToFilter('ordens','prazo','Vencendo')" style="cursor:pointer;">
-          <div class="dash-num">${ordensStatusCount.warn}</div>
-          <div class="dash-label">Vencendo</div>
-        </div>
-        <div class="dash-card ok" onclick="goToFilter('ordens','prazo','No Prazo')" style="cursor:pointer;">
-          <div class="dash-num">${ordensStatusCount.ok}</div>
-          <div class="dash-label">No prazo</div>
-        </div>
-      </div>
-      <div class="dash-two-col">
-        ${pieBlock('Ordens por prazo (42 dias)', prazoSegs, {tab:'ordens', key:'prazo'})}
-        ${pieBlock('Ordens por área', ordensAreaSegs, {tab:'ordens', key:'area'})}
-      </div>
-      <div class="dash-section">
-        <h3>Ordens por área (lista)</h3>
-        ${ordensPorArea.length ? ordensPorArea.map(([name,count],i)=>barRow(name, count, totalOrdens, CHART_COLORS[i%CHART_COLORS.length], {tab:'ordens', key:'area'})).join('') : '<div class="mono">Sem dados.</div>'}
-      </div>
-    </div>
-
     <div class="dash-block dash-block-notas">
       <h2 class="dash-block-title">Notas</h2>
       <div class="dash-grid">
@@ -1283,6 +1346,36 @@ function renderDashboard(){
           ${notasPorArea.length ? notasPorArea.map(([name,count],i)=>barRow(name, count, totalNotas, CHART_COLORS[i%CHART_COLORS.length], {tab:'notas', key:'area'})).join('') : '<div class="mono">Sem dados.</div>'}
         </div>
         ${pieBlock('Notas por área', notasAreaSegs, {tab:'notas', key:'area'})}
+      </div>
+    </div>
+
+    <div class="dash-block dash-block-ordens">
+      <h2 class="dash-block-title">Ordens</h2>
+      <div class="dash-grid">
+        <div class="dash-card">
+          <div class="dash-num">${totalOrdens}</div>
+          <div class="dash-label">Ordens cadastradas</div>
+        </div>
+        <div class="dash-card bad" onclick="goToFilter('ordens','prazo','Vencido')" style="cursor:pointer;">
+          <div class="dash-num">${ordensStatusCount.bad}</div>
+          <div class="dash-label">Vencidas</div>
+        </div>
+        <div class="dash-card warn" onclick="goToFilter('ordens','prazo','Vencendo')" style="cursor:pointer;">
+          <div class="dash-num">${ordensStatusCount.warn}</div>
+          <div class="dash-label">Vencendo</div>
+        </div>
+        <div class="dash-card ok" onclick="goToFilter('ordens','prazo','No Prazo')" style="cursor:pointer;">
+          <div class="dash-num">${ordensStatusCount.ok}</div>
+          <div class="dash-label">No prazo</div>
+        </div>
+      </div>
+      <div class="dash-two-col">
+        ${pieBlock('Ordens por prazo (42 dias)', prazoSegs, {tab:'ordens', key:'prazo'})}
+        ${pieBlock('Ordens por área', ordensAreaSegs, {tab:'ordens', key:'area'})}
+      </div>
+      <div class="dash-section">
+        <h3>Ordens por área (lista)</h3>
+        ${ordensPorArea.length ? ordensPorArea.map(([name,count],i)=>barRow(name, count, totalOrdens, CHART_COLORS[i%CHART_COLORS.length], {tab:'ordens', key:'area'})).join('') : '<div class="mono">Sem dados.</div>'}
       </div>
     </div>
   `;
@@ -1335,65 +1428,47 @@ async function handleImportFile(ev){
   const buf = await file.arrayBuffer();
   const wb = XLSX.read(buf, {type:'array', cellDates:false});
 
-  if(activeTab==='notas'){
-    const sheet = findSheet(wb, 'Controle de Notas');
-    if(!sheet){ alert('Não encontrei uma aba "Controle de Notas" nessa planilha.'); return; }
-    const rows = XLSX.utils.sheet_to_json(sheet, {header:1, raw:true, defval:null});
-    let headerIdx = rows.findIndex(r=>r[2]==='Nota');
-    if(headerIdx<0){ alert('Não reconheci o formato da aba de notas.'); return; }
-    const headers = rows[headerIdx];
-    const idxOf = name => headers.indexOf(name);
-    const iNota = idxOf('Nota'), iArea = idxOf('Cliente/Área'), iDesc = idxOf('Descrição do Orçamento'),
-          iDataSol = idxOf('Data Solicitação'), iSolic = idxOf('Solicitante'), iTel = idxOf('Telefone Encontrado '),
-          iCC = idxOf('Centro de Custo'), iResp = idxOf('Responsável'), iVisita = idxOf('Data de visita'),
-          iStatus = idxOf('Status ');
-    const incoming = [];
-    const seen = new Set();
-    for(let i=headerIdx+1;i<rows.length;i++){
-      const r = rows[i];
-      const numero = cell(r[iNota]);
-      if(!numero || seen.has(numero)) continue;
-      seen.add(numero);
-      const statusRaw = cell(r[iStatus]);
-      incoming.push({
-        numero, area: cell(r[iArea]), texto: cell(r[iDesc]),
-        dataSolicitacao: excelDateToStr(r[iDataSol]),
-        solicitante: cell(r[iSolic]), telefone: cell(r[iTel]),
-        centroCusto: cell(r[iCC]), responsavel: cell(r[iResp]),
-        dataVisita: excelDateToStr(r[iVisita]),
-        status: statusRaw==='CONCLUIDO' ? 'Concluída' : (statusRaw==='PENDENTE' ? 'Aberta' : undefined),
-      });
+  const sheet = findSheet(wb, 'BANCADA OMEGA');
+  if(!sheet){ alert('Não encontrei a aba "BANCADA OMEGA" nessa planilha.'); return; }
+  const rows = XLSX.utils.sheet_to_json(sheet, {header:1, raw:true, defval:null});
+  const headerIdx = rows.findIndex(r=>r && r[0]==='NOTA');
+  if(headerIdx<0){ alert('Não reconheci o formato da aba BANCADA OMEGA.'); return; }
+  const h = rows[headerIdx].map(x=>x==null?'':String(x).trim());
+  const ix = name => h.indexOf(name);
+  const iNota=ix('NOTA'), iOM=ix('OM'), iCC=ix('CC'), iTag=ix('TAG'), iDN=ix('DATA DA NOTA'), iDesc=ix('DESCRIÇÃO'),
+        iSol=ix('SOLICITANTE'), iTel=ix('Telefone'), iArea=ix('ÁREA'), iDO=ix('DATA DA ORDEM'), iSt=ix('STATUS'),
+        iOrc=ix('Nº DO ORÇAMENTO'), iVis=ix('DATA DA VISITA'), iVal=ix('R$ VALOR'), iObs=ix('OBSERVAÇÃO');
+  const MAP = {'VISITA':'NÃO INICIADO','ELABORAÇÃO DE ORÇAMENTO':'EM ELABORAÇÃO','AGUAR. APROVAÇÃO':'ELABORADO','SOLICITAR INF.':'FALTA DE INFORMAÇÃO NA NOTA'};
+  const notasIn = [], ordensIn = [], seenN = new Set(), seenO = new Set();
+  for(let i=headerIdx+1;i<rows.length;i++){
+    const r = rows[i];
+    const nota = cell(r[iNota]);
+    if(!nota) continue;
+    const om = cell(r[iOM]);
+    const st = cell(r[iSt]);
+    if(!om){
+      if(seenN.has(nota)) continue; seenN.add(nota);
+      const it = { numero:nota, area:cell(r[iArea]), texto:cell(r[iDesc]), dataSolicitacao:excelDateToStr(r[iDN]),
+        solicitante:cell(r[iSol]), telefone:cell(r[iTel]), centroCusto:cell(r[iCC]), tag:cell(r[iTag]),
+        dataVisita:excelDateToStr(r[iVis]), observacao:cell(r[iObs]), situacaoVisita: MAP[st]||'NÃO INICIADO' };
+      Object.keys(it).forEach(k=>{ if(it[k]==='') delete it[k]; });
+      notasIn.push(it);
+    } else {
+      if(st==='ENCERRADO' || st==='REALIZADO') continue;
+      const emissao = excelDateToStr(r[iDO]);
+      if(!emissao || seenO.has(om)) continue; seenO.add(om);
+      const it = { numero:om, nota, area:cell(r[iArea]), descricao:cell(r[iDesc]), emissao, centroCusto:cell(r[iCC]),
+        tag:cell(r[iTag]), statusPlanilha:st, orcamento:cell(r[iOrc]), valor:cell(r[iVal]) };
+      Object.keys(it).forEach(k=>{ if(it[k]==='') delete it[k]; });
+      ordensIn.push(it);
     }
-    incoming.forEach(it=>{ if(it.status===undefined) delete it.status; });
-    upsertByNumero(state.notas, incoming, {status:'Pendente', foto:''});
-    render();
-    await saveTab('notas');
-    alert(`${incoming.length} nota(s) importada(s)/atualizada(s).`);
-  } else if(activeTab==='ordens'){
-    const sheet = findSheet(wb, 'Controle de Ordens');
-    if(!sheet){ alert('Não encontrei uma aba "Controle de Ordens" nessa planilha.'); return; }
-    const rows = XLSX.utils.sheet_to_json(sheet, {header:1, raw:true, defval:null});
-    const headers = rows[0];
-    const idxOf = name => headers.indexOf(name);
-    const iOrdem = idxOf('Ordem'), iArea = idxOf('Área'), iDesc = idxOf('Descrição do Orçamento'),
-          iEmissao = idxOf('Data de criação da ordem'), iResp = idxOf('Solicitante');
-    const incoming = [];
-    const seen = new Set();
-    for(let i=1;i<rows.length;i++){
-      const r = rows[i];
-      const numero = cell(r[iOrdem]);
-      const emissao = excelDateToStr(r[iEmissao]);
-      if(!numero || !emissao || seen.has(numero)) continue;
-      seen.add(numero);
-      incoming.push({ numero, area: cell(r[iArea]), descricao: cell(r[iDesc]), emissao, responsavel: cell(r[iResp]) });
-    }
-    upsertByNumero(state.ordens, incoming, {});
-    render();
-    await saveTab('ordens');
-    alert(`${incoming.length} ordem(ns) importada(s)/atualizada(s).`);
-  } else {
-    alert('Importação disponível apenas nas abas Ordens e Notas.');
   }
+  upsertByNumero(state.notas, notasIn, {status:'Pendente', foto:''});
+  upsertByNumero(state.ordens, ordensIn, {});
+  render();
+  await saveTab('notas');
+  await saveTab('ordens');
+  alert(`${notasIn.length} nota(s) e ${ordensIn.length} ordem(ns) importadas/atualizadas (ordens ENCERRADO/REALIZADO não entram).`);
 }
 
 function render(){
@@ -1433,7 +1508,7 @@ function render(){
         ${renderCounts()}
         ${!isReadOnlyTab ? `<div class="panel-head-actions">
           <button class="btn ghost" onclick="document.getElementById('importFile').click()">Importar planilha</button>
-          <input type="file" id="importFile" accept=".xlsx,.xls" style="display:none;" onchange="handleImportFile(event)"/>
+          <input type="file" id="importFile" accept=".xlsx,.xlsm,.xls" style="display:none;" onchange="handleImportFile(event)"/>
           <button class="btn ${formOpen[activeTab]?'ghost':'accent'}" onclick="toggleForm('${activeTab}', ${!formOpen[activeTab]})">
             ${formOpen[activeTab] ? 'Fechar formulário' : '+ Novo registro'}
           </button>
@@ -1545,7 +1620,7 @@ async function removeItem(tab, id){
     console.error('Falha ao carregar usuários', e);
     initError = 'Não foi possível conectar ao banco de dados agora. Você ainda pode tentar entrar (dados locais deste navegador).';
     if(usersList.length===0){
-      usersList = [{ id: uid(), username: 'admin', password: 'reframax2026', role: 'admin', criadoEm: Date.now() }];
+      usersList = [{ id: uid(), username: 'admin', password: 'admin', role: 'admin', criadoEm: Date.now() }];
     }
   }
   renderLogin();
